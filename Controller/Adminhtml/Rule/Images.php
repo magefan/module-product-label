@@ -38,6 +38,8 @@ class Images extends Action implements HttpGetActionInterface
     }
 
     /**
+     * Return ready and uploaded images as JSON
+     *
      * @return Json
      */
     public function execute()

@@ -144,7 +144,8 @@ if ($getModuleVersion->execute('Magefan_ProductLabelExtra')) {
 
                 alert({
                     title: title || 'Upgrade to use this option.',
-                    content: content || 'This feature is available in <strong>' + extensionPlan + '</strong> plan only.',
+                    content: content
+                        || 'This feature is available in <strong>' + extensionPlan + '</strong> plan only.',
                     buttons: buttons
                 });
             });

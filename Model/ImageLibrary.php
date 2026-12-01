@@ -12,6 +12,7 @@ use Magento\Framework\App\Filesystem\DirectoryList;
 use Magento\Framework\Filesystem;
 use Magento\Framework\Filesystem\Directory\WriteInterface;
 use Magento\Framework\Filesystem\Driver\File as FileDriver;
+use Magento\Framework\Filesystem\Io\File as IoFile;
 use Magento\Framework\Module\Dir;
 use Magento\Framework\Module\Dir\Reader as ModuleDirReader;
 use Magento\Framework\UrlInterface;
@@ -60,21 +61,29 @@ class ImageLibrary
     private $mediaDirectory;
 
     /**
+     * @var IoFile
+     */
+    private $ioFile;
+
+    /**
      * @param Filesystem $filesystem
      * @param FileDriver $fileDriver
      * @param ModuleDirReader $moduleDirReader
      * @param StoreManagerInterface $storeManager
+     * @param IoFile $ioFile
      */
     public function __construct(
         Filesystem $filesystem,
         FileDriver $fileDriver,
         ModuleDirReader $moduleDirReader,
-        StoreManagerInterface $storeManager
+        StoreManagerInterface $storeManager,
+        IoFile $ioFile
     ) {
         $this->mediaDirectory = $filesystem->getDirectoryWrite(DirectoryList::MEDIA);
         $this->fileDriver = $fileDriver;
         $this->moduleDirReader = $moduleDirReader;
         $this->storeManager = $storeManager;
+        $this->ioFile = $ioFile;
     }
 
     /**
@@ -99,7 +108,8 @@ class ImageLibrary
     {
         $images = [];
         foreach ($this->getPresetFiles() as $presetFile) {
-            $mediaPath = self::MEDIA_PATH . '/' . self::PRESETS_FOLDER . '/' . basename($presetFile);
+            $fileName = $this->ioFile->getPathInfo($presetFile)['basename'];
+            $mediaPath = self::MEDIA_PATH . '/' . self::PRESETS_FOLDER . '/' . $fileName;
             $this->copyToMedia($presetFile, $mediaPath);
             $images[] = $this->getImageData($mediaPath);
         }
@@ -149,7 +159,7 @@ class ImageLibrary
      */
     private function getTitle(string $path): string
     {
-        $name = preg_replace('/^\d+-/', '', pathinfo($path, PATHINFO_FILENAME));
+        $name = preg_replace('/^\d+-/', '', $this->ioFile->getPathInfo($path)['filename']);
 
         return ucfirst(str_replace(['-', '_'], ' ', $name));
     }
@@ -185,6 +195,8 @@ class ImageLibrary
     }
 
     /**
+     * Check that the ready image is in pub/media and is the same size as the image of the module
+     *
      * @param string $sourceFile absolute path
      * @param string $mediaPath path in pub/media
      * @return bool
@@ -196,7 +208,9 @@ class ImageLibrary
     }
 
     /**
-     * @return array paths in pub/media of all files and folders of label images
+     * Get all files and folders of label images in pub/media
+     *
+     * @return array paths in pub/media
      */
     private function getMediaFiles(): array
     {
@@ -208,6 +222,8 @@ class ImageLibrary
     }
 
     /**
+     * Check that the file is an image uploaded by the admin, not a ready or temporary one
+     *
      * @param string $mediaPath
      * @return bool
      */
@@ -219,15 +235,21 @@ class ImageLibrary
     }
 
     /**
+     * Check the file extension
+     *
      * @param string $path
      * @return bool
      */
     private function isImage(string $path): bool
     {
-        return in_array(strtolower(pathinfo($path, PATHINFO_EXTENSION)), self::IMAGE_EXTENSIONS, true);
+        $extension = $this->ioFile->getPathInfo($path)['extension'] ?? '';
+
+        return in_array(strtolower($extension), self::IMAGE_EXTENSIONS, true);
     }
 
     /**
+     * Get the base media URL of the current store
+     *
      * @return string
      */
     private function getMediaUrl(): string

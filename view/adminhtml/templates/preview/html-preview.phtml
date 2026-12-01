@@ -31,5 +31,14 @@ if (!isset($escaper)) {
 </div>
 
 <style>
-    .html-preview {background-image: url('<?= $escaper->escapeHtml($placeholderImage) ?>');background-size: cover;z-index: 900;position: fixed;right: 10px; width: 200px; height: 200px; border: 1px solid #ccc;}
+    .html-preview {
+        background-image: url('<?= $escaper->escapeHtml($placeholderImage) ?>');
+        background-size: cover;
+        z-index: 900;
+        position: fixed;
+        right: 10px;
+        width: 200px;
+        height: 200px;
+        border: 1px solid #ccc;
+    }
 </style>

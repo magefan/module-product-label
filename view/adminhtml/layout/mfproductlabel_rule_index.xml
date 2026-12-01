@@ -7,6 +7,9 @@
  -->
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <update handle="mfproductlabel_info"/>
+    <head>
+        <css src="Magefan_ProductLabel::css/shapes.css"/>
+    </head>
     <body>
         <referenceContainer name="content">
             <uiComponent name="mfproductlabel_listing"/>

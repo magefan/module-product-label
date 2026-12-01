@@ -23,7 +23,9 @@ if (!isset($escaper)) {
         _previewSelector: '.html-preview .mf-label-container .mf-label',
 
         getSectionWrapper: function (component) {
-            return document.querySelector('[data-index=\"' + this.getSectionName(component.parentName) + '\"].fieldset-wrapper');
+            const sectionName = this.getSectionName(component.parentName);
+
+            return document.querySelector('[data-index=\"' + sectionName + '\"].fieldset-wrapper');
         },
 
         getSectionName(parentName) {
@@ -50,7 +52,9 @@ if (!isset($escaper)) {
         updateImageInPreview(section, timeout = 100) {
            setTimeout(function () {
                let image = section.querySelector('fieldset[data-index=\"container_image\"] .preview-image'),
-                   labelPreviewImageWrapper = section.querySelector('.fieldset-wrapper .html-preview .mf-label-container .mf-label-wrapper');
+                   labelPreviewImageWrapper = section.querySelector(
+                       '.fieldset-wrapper .html-preview .mf-label-container .mf-label-wrapper'
+                   );
 
                if (!image) {
                    if (labelPreviewImageWrapper && labelPreviewImageWrapper.querySelector('.preview-image')) {
