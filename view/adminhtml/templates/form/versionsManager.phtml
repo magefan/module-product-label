@@ -88,13 +88,41 @@ if ($getModuleVersion->execute('Magefan_ProductLabelExtra')) {
          * Shape labels can be tried (with the preview), but saved only with Extra
          */
         initShapesTrial: function () {
+            let isTrialAlertShown = false;
+
             document.addEventListener('click', function (event) {
                 if (event.target.closest('.page-actions .save') && versionsManager.isShapeLabelUsed()) {
                     versionsManager.showAlert('Extra');
                     event.preventDefault();
                     event.stopImmediatePropagation();
+                } else if (!isTrialAlertShown && event.target.closest('[data-mf-type=\"1\"]')) {
+                    isTrialAlertShown = true;
+                    versionsManager.showShapesTrialAlert();
                 }
             }, true);
+        },
+
+        showShapesTrialAlert: function () {
+            require(['jquery', 'Magento_Ui/js/modal/alert'], function($, alert) {
+                alert({
+                    title: 'Try Shapes',
+                    content: 'Choose any shape, change its colors, icon and animation and see the result in the preview. '
+                        + 'Saving Shape labels is available in the <strong>Extra</strong> plan.',
+                    buttons: [{
+                        text: 'Try Shapes',
+                        class: 'action secondary',
+                        click: function () {
+                            this.closeModal();
+                        }
+                    }, {
+                        text: 'Upgrade Plan Now',
+                        class: 'action primary accept',
+                        click: function () {
+                            window.open('https://magefan.com/magento-2-product-labels/pricing?utm_source=admin&utm_medium=shapes&utm_campaign=upgrade-popup');
+                        }
+                    }]
+                });
+            });
         },
 
         isShapeLabelUsed: function () {

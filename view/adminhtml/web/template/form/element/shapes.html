@@ -6,9 +6,10 @@
 -->
 
 <!-- shown by versionsManager.phtml when Product Label Extra is not installed -->
-<div class="mf-shapes-trial message message-notice">
-    <span data-bind="i18n: 'Try any shape: the preview shows how the label looks. Saving Shape labels is available in the Extra plan.'"></span>
-    <a href="https://magefan.com/magento-2-product-labels/pricing?utm_source=admin&utm_medium=shapes&utm_campaign=upgrade" target="_blank" data-bind="i18n: 'Upgrade Plan'"></a>
+<div class="mf-shapes-trial message message-warning">
+    <strong data-bind="i18n: 'Trial mode.'"></strong>
+    <span data-bind="i18n: 'Try any shape and see it in the preview. Saving Shape labels is available in the Extra plan.'"></span>
+    <a class="action-primary" href="https://magefan.com/magento-2-product-labels/pricing?utm_source=admin&utm_medium=shapes&utm_campaign=upgrade" target="_blank" data-bind="i18n: 'Upgrade Plan'"></a>
 </div>
 
 <!-- the form builder changes the shape here, see shapeFormBuilder.js -->
@@ -373,7 +374,8 @@
 </div>
 
 <style>
-    .mf-shapes-trial {display: none; margin-bottom: 15px;}
+    .mf-shapes-trial {display: none; margin-bottom: 15px; font-size: 14px;}
+    .mf-shapes-trial .action-primary {margin-left: 10px; padding: 5px 14px; text-decoration: none; display: inline-block;}
     .shapesFormWrapper {border-radius: 10px; border: 1px solid #ccc;}
     .shapesFormWrapper label {font-size: 12px; display: flex; justify-content: space-between; gap: 10px;}
     .shapesFormWrapper label .prop-name {color: #999; font-size: 11px;}
