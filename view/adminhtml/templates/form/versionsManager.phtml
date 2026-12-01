@@ -97,32 +97,15 @@ if ($getModuleVersion->execute('Magefan_ProductLabelExtra')) {
                     event.stopImmediatePropagation();
                 } else if (!isTrialAlertShown && event.target.closest('[data-mf-type=\"1\"]')) {
                     isTrialAlertShown = true;
-                    versionsManager.showShapesTrialAlert();
+                    versionsManager.showAlert(
+                        'Extra',
+                        'Try Shapes',
+                        'Choose any shape, change its colors, icon and animation and see the result in the preview. '
+                            + 'Saving Shape labels is available in the <strong>Extra</strong> plan.',
+                        'Try Shapes'
+                    );
                 }
             }, true);
-        },
-
-        showShapesTrialAlert: function () {
-            require(['jquery', 'Magento_Ui/js/modal/alert'], function($, alert) {
-                alert({
-                    title: 'Try Shapes',
-                    content: 'Choose any shape, change its colors, icon and animation and see the result in the preview. '
-                        + 'Saving Shape labels is available in the <strong>Extra</strong> plan.',
-                    buttons: [{
-                        text: 'Try Shapes',
-                        class: 'action secondary',
-                        click: function () {
-                            this.closeModal();
-                        }
-                    }, {
-                        text: 'Upgrade Plan Now',
-                        class: 'action primary accept',
-                        click: function () {
-                            window.open('https://magefan.com/magento-2-product-labels/pricing?utm_source=admin&utm_medium=shapes&utm_campaign=upgrade-popup');
-                        }
-                    }]
-                });
-            });
         },
 
         isShapeLabelUsed: function () {
@@ -133,18 +116,36 @@ if ($getModuleVersion->execute('Magefan_ProductLabelExtra')) {
                     && !body.classList.contains('use_the_same_label_for_product_page'));
         },
 
-        showAlert: function (extensionPlan) {
+        /**
+         * @param {string} extensionPlan
+         * @param {string} [title]
+         * @param {string} [content]
+         * @param {string} [closeButtonText] text of a button that only closes the popup
+         */
+        showAlert: function (extensionPlan, title, content, closeButtonText) {
             require(['jquery', 'Magento_Ui/js/modal/alert'], function($, alert) {
-                alert({
-                    title: 'Upgrade to use this option.',
-                    content: 'This feature is available in <strong>' + extensionPlan + '</strong> plan only.',
-                    buttons: [{
-                        text: 'Upgrade Plan Now',
-                        class: 'action primary accept',
+                const buttons = [{
+                    text: 'Upgrade Plan Now',
+                    class: 'action primary accept',
+                    click: function () {
+                        window.open('https://magefan.com/magento-2-product-labels/pricing?utm_source=admin&utm_medium=config&utm_campaign=upgrade-popup');
+                    }
+                }];
+
+                if (closeButtonText) {
+                    buttons.unshift({
+                        text: closeButtonText,
+                        class: 'action secondary',
                         click: function () {
-                            window.open('https://magefan.com/magento-2-product-labels/pricing?utm_source=admin&utm_medium=config&utm_campaign=upgrade-popup');
+                            this.closeModal();
                         }
-                    }]
+                    });
+                }
+
+                alert({
+                    title: title || 'Upgrade to use this option.',
+                    content: content || 'This feature is available in <strong>' + extensionPlan + '</strong> plan only.',
+                    buttons: buttons
                 });
             });
         }
