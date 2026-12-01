@@ -331,10 +331,11 @@
                             <item name="sortOrder" xsi:type="number">40</item>
                             <item name="source" xsi:type="string">magefan_product_label_rule</item>
                             <item name="component" xsi:type="string">Magefan_ProductLabel/js/form/element/image-uploader</item>
+                            <item name="imagesUrl" xsi:type="url" path="mfproductlabel/rule/images"/>
                         </item>
                     </argument>
                     <settings>
-                        <elementTmpl>ui/form/element/uploader/image</elementTmpl>
+                        <elementTmpl>Magefan_ProductLabel/form/element/image-uploader</elementTmpl>
                         <dataType>string</dataType>
                         <label translate="true">Media Gallery</label>
                         <visible>true</visible>
@@ -504,10 +505,11 @@
                             <item name="sortOrder" xsi:type="number">40</item>
                             <item name="source" xsi:type="string">magefan_product_label_rule</item>
                             <item name="component" xsi:type="string">Magefan_ProductLabel/js/form/element/image-uploader</item>
+                            <item name="imagesUrl" xsi:type="url" path="mfproductlabel/rule/images"/>
                         </item>
                     </argument>
                     <settings>
-                        <elementTmpl>ui/form/element/uploader/image</elementTmpl>
+                        <elementTmpl>Magefan_ProductLabel/form/element/image-uploader</elementTmpl>
                         <dataType>string</dataType>
                         <label translate="true">Media Gallery</label>
                         <visible>true</visible>
