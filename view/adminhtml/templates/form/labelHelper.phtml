@@ -1,0 +1,83 @@
+<?php
+/**
+ * Copyright © Magefan (support@magefan.com). All rights reserved.
+ * Please visit Magefan.com for license details (https://magefan.com/end-user-license-agreement).
+ */
+?>
+
+<?php
+if (!isset($escaper)) {
+    /* Compatibility fix for old Magento versions */
+    $escaper = $block;
+}
+?>
+
+<?php
+/**
+ * @var $mfSecureRenderer \Magefan\Community\Api\SecureHtmlRendererInterface
+ */
+?>
+
+<?php $script = "
+    var LabelHelper = {
+        _previewSelector: '.html-preview .mf-label-container .mf-label',
+
+        getSectionWrapper: function (component) {
+            return document.querySelector('[data-index=\"' + this.getSectionName(component.parentName) + '\"].fieldset-wrapper');
+        },
+
+        getSectionName(parentName) {
+            return parentName.includes('product_list') ? 'product_list' : 'product_page';
+        },
+
+        updateHtmlInPreview(section, html) {
+            let preview = section ? section.querySelector('.html-preview .mf-label-text_or_html') : null;
+
+            // the preview may be not rendered yet
+            if (preview) {
+                preview.innerHTML = html;
+            }
+        },
+
+        updateImageCssInPreview(section, value) {
+            let imageInPreview = section.querySelector(this._previewSelector + ' .preview-image');
+
+            if (imageInPreview) {
+                imageInPreview.setAttribute('style', value);
+            }
+        },
+
+        updateImageInPreview(section, timeout = 100) {
+           setTimeout(function () {
+               let image = section.querySelector('fieldset[data-index=\"container_image\"] .preview-image'),
+                   labelPreviewImageWrapper = section.querySelector('.fieldset-wrapper .html-preview .mf-label-container .mf-label-wrapper');
+
+               if (!image) {
+                   if (labelPreviewImageWrapper && labelPreviewImageWrapper.querySelector('.preview-image')) {
+                       labelPreviewImageWrapper.querySelector('.preview-image').remove();
+                   }
+
+                   return;
+               }
+
+               let labelPreviewImage = labelPreviewImageWrapper.querySelector('.preview-image');
+
+               if (labelPreviewImage && labelPreviewImage.src === image.src) {
+                   return;
+               } else {
+                   if (labelPreviewImage) {
+                       labelPreviewImage.remove();
+                   }
+
+                   let imageClone = image.cloneNode(true);
+
+                   labelPreviewImageWrapper.appendChild(imageClone);
+                   LabelHelper.updateImageCssInPreview(section, section.querySelector('textarea.image_css').value);
+               }
+
+           }, timeout)
+        }
+    };
+   "; ?>
+
+<?= /* @noEscape */ $mfSecureRenderer->renderTag('script', [], $script, false) ?>

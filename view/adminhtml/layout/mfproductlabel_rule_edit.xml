@@ -8,9 +8,15 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <update handle="mfproductlabel_info"/>
 
+    <head>
+        <css src="jquery/colorpicker/css/colorpicker.css"/>
+        <css src="Magefan_ProductLabel::css/shapes.css"/>
+    </head>
+
     <body>
         <referenceContainer name="after.body.start">
             <block name="mf_js_css" template="Magefan_ProductLabel::form/css.phtml"/>
+            <block name="mf_label_helper" template="Magefan_ProductLabel::form/labelHelper.phtml"/>
             <block name="mf_versions" template="Magefan_ProductLabel::form/versionsManager.phtml"/>
         </referenceContainer>
 
