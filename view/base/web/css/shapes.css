@@ -1,0 +1,220 @@
+/**
+ * Styles of the "mfpl" label shapes. The admin can try them in any plan, the storefront shows them with Product Label Extra.
+ *
+ * A label stores only the classes and inline variables, e.g.
+ * <div class="mfpl mfpl-pill" style="--mfpl-bg: #e4002b; --mfpl-icon: var(--mfpl-i-truck); animation-name: mfpl-beat">
+ * Variables: --mfpl-bg, --mfpl-bg2 (gradient), --mfpl-scale (size of the label), --mfpl-size (size by context),
+ * --mfpl-icon, --mfpl-icon-right, --mfpl-icon-top (icon before, after, above the text).
+ *
+ * The file is split into parts by "@mfpl <name>" comments. The part name is the word after "mfpl-" in the label html:
+ * "pill" for class mfpl-pill, "icon" for --mfpl-icon, "i-truck" for var(--mfpl-i-truck), "beat" for mfpl-beat.
+ * - Storefront (page, ajax, GraphQL): only "base" and the parts used by the labels are added in a <style>,
+ *   see \Magefan\ProductLabelExtra\Plugin\Magefan\ProductLabel\Model\GetLabelsPlugin.
+ * - Admin: the whole file is loaded by the mfproductlabel_rule_edit layout,
+ *   the icon picker takes the icon list from the --mfpl-i-* variables.
+ * A new icon is only a new "i-<name>" part. A new shape also needs a tile in the admin template shapes.html,
+ * a new animation needs an option in "animation-name" of shapeFormBuilder.js.
+ * The text before the first part (this comment) is not used.
+ */
+
+/* @mfpl base */
+.mfpl {font-size: calc(12px * var(--mfpl-size, 1) * var(--mfpl-scale, 1)); font-weight: 700; line-height: 1.15; color: #fff; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; box-sizing: border-box; font-family: inherit;}
+.mf-label-wrapper .mfpl {margin: .5em;}
+.mf-label-wrapper + .mf-label-wrapper .mfpl {margin-top: 0;}
+.mf-label-position-top-right .mf-label-wrapper, .mf-label-position-center-right .mf-label-wrapper, .mf-label-position-bottom-right .mf-label-wrapper {text-align: right;}
+.product.media .mf-label-container {--mfpl-size: 1.4;}
+@media (max-width: 767px) {.mf-label-container {--mfpl-size: .85;} .product.media .mf-label-container {--mfpl-size: 1.1;}}
+/* "animation-name" on a label, e.g. "animation-name: mfpl-beat", the keyframes are in the parts below */
+.mfpl[style*="animation-name"] {animation-duration: 1.8s; animation-timing-function: ease-in-out; animation-iteration-count: infinite;}
+@media (prefers-reduced-motion: reduce) {.mfpl, .mfpl:before, .mfpl:after {animation: none !important;}}
+
+/* @mfpl pill */
+.mfpl-pill {display: inline-block; background: var(--mfpl-bg, #e4002b); padding: .45em 1em; border-radius: 999px;}
+
+/* @mfpl badge */
+.mfpl-badge {display: inline-block; background: var(--mfpl-bg, #e4002b); padding: .45em .8em; border-radius: .3em;}
+
+/* @mfpl outline */
+.mfpl-outline {display: inline-block; color: var(--mfpl-bg, #111); background: #fff; border: .15em solid var(--mfpl-bg, #111); padding: .3em .75em; border-radius: .3em;}
+
+/* @mfpl soft */
+/* Soft: light background of the color, text in the color */
+.mfpl-soft {display: inline-block; background: #fde8ec; background: color-mix(in srgb, var(--mfpl-bg, #e4002b) 14%, #fff); color: var(--mfpl-bg, #e4002b); padding: .45em .9em; border-radius: .4em;}
+
+/* @mfpl discount */
+.mfpl-discount {display: inline-flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: var(--mfpl-bg, #e4002b); white-space: normal; padding: .45em .6em .4em; border-radius: .3em;}
+.mfpl-discount .sp-content {font-size: .7em; line-height: 1.1;}
+/* the first line is big, e.g. "-25%<br>off" */
+.mfpl-discount .sp-content::first-line {font-size: 2.4em; font-weight: 800;}
+
+/* @mfpl circle */
+.mfpl-circle {display: inline-flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: var(--mfpl-bg, #e4002b); white-space: normal; width: 4.6em; height: 4.6em; border-radius: 50%;}
+.mfpl-circle .sp-content {font-size: .7em; line-height: 1.1;}
+/* the first line is big, e.g. "-25%<br>off" */
+.mfpl-circle .sp-content::first-line {font-size: 2.4em; font-weight: 800;}
+
+/* @mfpl burst */
+.mfpl-burst {display: inline-flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: var(--mfpl-bg, #e4002b); white-space: normal; width: 5.4em; height: 5.4em; clip-path: polygon(50% 0, 58% 9.5%, 69.1% 3.8%, 72.6% 15.8%, 85.4% 14.6%, 84.2% 27.4%, 96.2% 30.9%, 90.5% 42%, 100% 50%, 90.5% 58%, 96.2% 69.1%, 84.2% 72.6%, 85.4% 85.4%, 72.6% 84.2%, 69.1% 96.2%, 58% 90.5%, 50% 100%, 42% 90.5%, 30.9% 96.2%, 27.4% 84.2%, 14.6% 85.4%, 15.8% 72.6%, 3.8% 69.1%, 9.5% 58%, 0 50%, 9.5% 42%, 3.8% 30.9%, 15.8% 27.4%, 14.6% 14.6%, 27.4% 15.8%, 30.9% 3.8%, 42% 9.5%);}
+.mfpl-burst .sp-content {font-size: .7em; line-height: 1.1;}
+/* the first line is big, e.g. "-25%<br>off" */
+.mfpl-burst .sp-content::first-line {font-size: 2.4em; font-weight: 800;}
+
+/* @mfpl bookmark */
+/* small first line, big second line, e.g. "top<br>5" */
+.mfpl-bookmark {display: inline-flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: var(--mfpl-bg, #e4002b); white-space: normal; padding: .6em .6em 1.35em; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - .75em), 0 100%);}
+.mfpl-bookmark .sp-content {font-size: 1.5em; line-height: 1.05;}
+.mfpl-bookmark .sp-content::first-line {font-size: .47em;}
+
+/* @mfpl tag */
+.mfpl-tag {display: inline-block; position: relative; background: var(--mfpl-bg, #e4002b); padding: .45em .9em .45em 1.5em; clip-path: polygon(.85em 0, 100% 0, 100% 100%, .85em 100%, 0 50%);}
+.mfpl-tag:before {content: ""; position: absolute; left: .7em; top: 50%; width: .4em; height: .4em; margin-top: -.2em; border-radius: 50%; background: #fff;}
+
+/* @mfpl flag */
+.mfpl-flag {display: inline-block; background: var(--mfpl-bg, #e4002b); padding: .45em 1.5em .45em .9em; clip-path: polygon(0 0, 100% 0, calc(100% - .75em) 50%, 100% 100%, 0 100%);}
+
+/* @mfpl bubble */
+.mfpl-bubble {display: inline-block; position: relative; background: var(--mfpl-bg, #1f6feb); padding: .45em .9em; border-radius: .5em; margin-bottom: 1em !important;}
+.mfpl-bubble:after {content: ""; position: absolute; left: 1em; top: 100%; border: .5em solid transparent; border-top-color: var(--mfpl-bg, #1f6feb); border-bottom: 0;}
+.mf-label-position-top-right .mfpl-bubble:after, .mf-label-position-center-right .mfpl-bubble:after, .mf-label-position-bottom-right .mfpl-bubble:after {left: auto; right: 1em;}
+.mf-label-position-bottom-left .mfpl-bubble, .mf-label-position-bottom-center .mfpl-bubble, .mf-label-position-bottom-right .mfpl-bubble {margin-bottom: .5em !important; margin-top: 1em !important;}
+.mf-label-position-bottom-left .mfpl-bubble:after, .mf-label-position-bottom-center .mfpl-bubble:after, .mf-label-position-bottom-right .mfpl-bubble:after {top: auto; bottom: 100%; border-top: 0; border-bottom: .5em solid var(--mfpl-bg, #1f6feb);}
+
+/* @mfpl gradient */
+.mfpl-gradient {display: inline-block; position: relative; overflow: hidden; background: linear-gradient(135deg, var(--mfpl-bg, #e4002b), var(--mfpl-bg2, #ff7a00)); padding: .45em 1em; border-radius: 999px;}
+/* the shine moves by transform, not by "left", so it does not trigger layout */
+.mfpl-gradient:after {content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent); transform: translateX(-150%) skewX(-20deg); animation: mfpl-shine 2.8s infinite;}
+@keyframes mfpl-shine {0% {transform: translateX(-150%) skewX(-20deg);} 55%, 100% {transform: translateX(325%) skewX(-20deg);}}
+
+/* @mfpl stock */
+.mfpl-stock {display: inline-flex; align-items: center; gap: .45em; background: #fff; color: #7a3e00; border: 1px solid #e5e5e5; border-color: color-mix(in srgb, currentColor 30%, #fff); padding: .4em .8em; border-radius: 999px; text-transform: none; letter-spacing: 0; font-weight: 600;}
+.mfpl-stock:before {content: ""; width: .55em; height: .55em; border-radius: 50%; background: var(--mfpl-bg, #e4002b); animation: mfpl-pulse 1.6s infinite;}
+@keyframes mfpl-pulse {50% {opacity: .3;}}
+
+/* @mfpl corner */
+/* follows the label position */
+.mfpl-corner {position: relative; margin: 0 !important; width: 5.5em; height: 5.5em; background: var(--mfpl-bg, #e4002b); clip-path: polygon(0 0, 100% 0, 0 100%);}
+.mfpl-corner .sp-content {position: absolute; width: 4.67em; height: 1.2em; line-height: 1.2em; text-align: center; overflow: hidden; left: -.68em; top: 1.05em; transform: rotate(-45deg);}
+.mf-label-position-top-right .mfpl-corner {clip-path: polygon(0 0, 100% 0, 100% 100%);}
+.mf-label-position-top-right .mfpl-corner .sp-content {left: auto; right: -.68em; transform: rotate(45deg);}
+.mf-label-position-bottom-left .mfpl-corner {clip-path: polygon(0 0, 0 100%, 100% 100%);}
+.mf-label-position-bottom-left .mfpl-corner .sp-content {top: auto; bottom: 1.05em; transform: rotate(45deg);}
+.mf-label-position-bottom-right .mfpl-corner {clip-path: polygon(100% 0, 100% 100%, 0 100%);}
+.mf-label-position-bottom-right .mfpl-corner .sp-content {top: auto; bottom: 1.05em; left: auto; right: -.68em; transform: rotate(-45deg);}
+
+/* @mfpl ribbon */
+/* follows the label position */
+.mfpl-ribbon {position: relative; margin: 0 !important; width: 7em; height: 7em; overflow: hidden;}
+.mfpl-ribbon .sp-content {position: absolute; width: 10em; padding: .42em 0; text-align: center; background: var(--mfpl-bg, #e4002b); box-shadow: 0 .15em .4em rgba(0, 0, 0, .2); top: 1.55em; left: -2.65em; transform: rotate(-45deg);}
+.mf-label-position-top-right .mfpl-ribbon .sp-content {left: auto; right: -2.65em; transform: rotate(45deg);}
+.mf-label-position-bottom-left .mfpl-ribbon .sp-content {top: auto; bottom: 1.55em; transform: rotate(45deg);}
+.mf-label-position-bottom-right .mfpl-ribbon .sp-content {top: auto; bottom: 1.55em; left: auto; right: -2.65em; transform: rotate(-45deg);}
+
+/* @mfpl icon */
+/* "--mfpl-icon" before the text, "--mfpl-icon-right" after it, "--mfpl-icon-top" above it, e.g. "--mfpl-icon: var(--mfpl-i-truck)". An icon takes the text color, the --mfpl-i-* variables are in the "i-*" parts below */
+.mfpl[style*="--mfpl-icon:"] .sp-content:before, .mfpl[style*="--mfpl-icon-right"] .sp-content:after {content: ""; display: inline-block; width: 1.2em; height: 1.2em; vertical-align: -.25em; background: currentColor;}
+.mfpl[style*="--mfpl-icon:"] .sp-content:before {margin-right: .35em; -webkit-mask: var(--mfpl-icon) center / contain no-repeat; mask: var(--mfpl-icon) center / contain no-repeat;}
+.mfpl[style*="--mfpl-icon-right"] .sp-content:after {margin-left: .35em; -webkit-mask: var(--mfpl-icon-right) center / contain no-repeat; mask: var(--mfpl-icon-right) center / contain no-repeat;}
+.mfpl[style*="--mfpl-icon:"] .sp-content:empty:before {width: 1.6em; height: 1.6em; margin: 0; vertical-align: middle;}
+.mfpl-discount[style*="--mfpl-icon:"] .sp-content:before, .mfpl-circle[style*="--mfpl-icon:"] .sp-content:before, .mfpl-burst[style*="--mfpl-icon:"] .sp-content:before {width: 1.7em; height: 1.7em; margin-right: .1em; vertical-align: -.2em;}
+.mfpl-discount[style*="--mfpl-icon:"] .sp-content:empty:before, .mfpl-circle[style*="--mfpl-icon:"] .sp-content:empty:before, .mfpl-burst[style*="--mfpl-icon:"] .sp-content:empty:before {width: 3em; height: 3em; margin: 0;}
+.mfpl[style*="--mfpl-icon-top"]:not(.mfpl-tag):not(.mfpl-stock):not(.mfpl-corner):not(.mfpl-ribbon) {text-align: center;}
+.mfpl[style*="--mfpl-icon-top"]:not(.mfpl-tag):not(.mfpl-stock):not(.mfpl-corner):not(.mfpl-ribbon):before {content: ""; display: block; width: 1.6em; height: 1.6em; margin: 0 auto .2em; background: currentColor; -webkit-mask: var(--mfpl-icon-top) center / contain no-repeat; mask: var(--mfpl-icon-top) center / contain no-repeat;}
+
+/* @mfpl beat */
+@keyframes mfpl-beat {0%, 100% {transform: scale(1);} 50% {transform: scale(1.08);}}
+
+/* @mfpl bounce */
+@keyframes mfpl-bounce {0%, 100% {transform: translateY(0);} 50% {transform: translateY(-.3em);}}
+
+/* @mfpl wiggle */
+@keyframes mfpl-wiggle {0%, 60%, 100% {transform: rotate(0);} 10%, 30%, 50% {transform: rotate(-6deg);} 20%, 40% {transform: rotate(6deg);}}
+
+/* @mfpl glow */
+@keyframes mfpl-glow {0% {box-shadow: 0 0 0 0 var(--mfpl-bg, #e4002b);} 100% {box-shadow: 0 0 0 .6em transparent;}}
+
+/* @mfpl i-truck */
+:root {--mfpl-i-truck: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h11v10H3zM14 9h4l3 3v4h-7'/%3E%3Ccircle cx='7' cy='17.5' r='1.8'/%3E%3Ccircle cx='17' cy='17.5' r='1.8'/%3E%3C/svg%3E");}
+
+/* @mfpl i-fire */
+:root {--mfpl-i-fire: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M12 2.5c1 3.2 5.5 5.3 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.3 1-3.9 2.2-5 0 2.1 1 3.2 2.3 3.2 0-3.3-1.2-5.4 1-8.7z'/%3E%3C/svg%3E");}
+
+/* @mfpl i-star */
+:root {--mfpl-i-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.2 1.2-6.5-4.8-4.6 6.6-.9z'/%3E%3C/svg%3E");}
+
+/* @mfpl i-bolt */
+:root {--mfpl-i-bolt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M13.5 2L4 14h7l-1.5 8L20 10h-7z'/%3E%3C/svg%3E");}
+
+/* @mfpl i-leaf */
+:root {--mfpl-i-leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19C5 10 10 5 20 4c0 10-5 15-13 15M5 19l8-8'/%3E%3C/svg%3E");}
+
+/* @mfpl i-gift */
+:root {--mfpl-i-gift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10.5 3.5 7 3.8 7.4 5.8 7.7 7.2 12 7 12 7zM12 7c1.5-3.5 5-3.2 4.6-1.2C16.3 7.2 12 7 12 7z'/%3E%3C/svg%3E");}
+
+/* @mfpl i-clock */
+:root {--mfpl-i-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");}
+
+/* @mfpl i-heart */
+:root {--mfpl-i-heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M12 20.5s-7.6-4.6-9.3-9.3C1.5 7.6 3.9 4 7.3 4c2 0 3.4 1.1 4.7 2.8C13.3 5.1 14.7 4 16.7 4c3.4 0 5.8 3.6 4.6 7.2-1.7 4.7-9.3 9.3-9.3 9.3z'/%3E%3C/svg%3E");}
+
+/* @mfpl i-shield */
+:root {--mfpl-i-shield: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5'/%3E%3C/svg%3E");}
+
+/* @mfpl i-sparkle */
+:root {--mfpl-i-sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z'/%3E%3C/svg%3E");}
+
+/* @mfpl i-percent */
+:root {--mfpl-i-percent: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7' cy='7' r='2.5'/%3E%3Ccircle cx='17' cy='17' r='2.5'/%3E%3Cpath d='M19 5L5 19'/%3E%3C/svg%3E");}
+
+/* @mfpl i-crown */
+:root {--mfpl-i-crown: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z'/%3E%3C/svg%3E");}
+
+/* @mfpl i-check */
+:root {--mfpl-i-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E");}
+
+/* @mfpl i-cart */
+:root {--mfpl-i-cart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4h2.5l2.2 10.5h10.6L20.5 7H7'/%3E%3Ccircle cx='9.5' cy='19' r='1.5'/%3E%3Ccircle cx='17' cy='19' r='1.5'/%3E%3C/svg%3E");}
+
+/* @mfpl i-package */
+:root {--mfpl-i-package: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9'/%3E%3C/svg%3E");}
+
+/* @mfpl i-return */
+:root {--mfpl-i-return: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5L4 10l5 5M4 10h10a5 5 0 0 1 0 10h-4'/%3E%3C/svg%3E");}
+
+/* @mfpl i-snowflake */
+:root {--mfpl-i-snowflake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/svg%3E");}
+
+/* @mfpl i-sun */
+:root {--mfpl-i-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8'/%3E%3C/svg%3E");}
+
+/* @mfpl i-medal */
+:root {--mfpl-i-medal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='15' r='5.5'/%3E%3Cpath d='M8.5 10.5L6 3h4l2 5.5M15.5 10.5L18 3h-4'/%3E%3C/svg%3E");}
+
+/* @mfpl i-trophy */
+:root {--mfpl-i-trophy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v4M8 21h8M9 18h6'/%3E%3C/svg%3E");}
+
+/* @mfpl i-thumb */
+:root {--mfpl-i-thumb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 11v9H4v-9zM7 11l4-8c1.7 0 2.5 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 6.8a2.2 2.2 0 0 1-2.2 1.9H7'/%3E%3C/svg%3E");}
+
+/* @mfpl i-bell */
+:root {--mfpl-i-bell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0'/%3E%3C/svg%3E");}
+
+/* @mfpl i-diamond */
+:root {--mfpl-i-diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12l3.5 5L12 21 2.5 9zM2.5 9h19M9 4L7.5 9 12 21l4.5-12L15 4'/%3E%3C/svg%3E");}
+
+/* @mfpl i-rocket */
+:root {--mfpl-i-rocket: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c3.5 2 5 5.5 5 9.5L14.5 16h-5L7 12.5C7 8.5 8.5 5 12 3zM9.5 16l-2 4.5 3-1.5M14.5 16l2 4.5-3-1.5'/%3E%3Ccircle cx='12' cy='10' r='1.8'/%3E%3C/svg%3E");}
+
+/* @mfpl i-globe */
+:root {--mfpl-i-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18'/%3E%3C/svg%3E");}
+
+/* @mfpl i-tag */
+:root {--mfpl-i-tag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12V4h8l9.5 9.5-8 8z'/%3E%3Ccircle cx='7.5' cy='8' r='1.5'/%3E%3C/svg%3E");}
+
+/* @mfpl i-trend */
+:root {--mfpl-i-trend: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-8M15 7h6v6'/%3E%3C/svg%3E");}
+
+/* @mfpl i-lock */
+:root {--mfpl-i-lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2'/%3E%3Cpath d='M8 10.5v-3a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");}
+
+/* @mfpl i-eye */
+:root {--mfpl-i-eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");}

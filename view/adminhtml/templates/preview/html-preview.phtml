@@ -1,0 +1,44 @@
+<?php
+/**
+ * Copyright © Magefan (support@magefan.com). All rights reserved.
+ * Please visit Magefan.com for license details (https://magefan.com/end-user-license-agreement).
+ */
+
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+
+<?php
+if (!isset($escaper)) {
+    /* Compatibility fix for old Magento versions */
+    $escaper = $block;
+}
+?>
+
+<?php
+    $imageHelper = $block->getData('imageHelper');
+    $placeholderImage = $imageHelper->getDefaultPlaceholderUrl('image');
+?>
+
+<div class="html-preview" style="bottom: <?= $escaper->escapeHtml($block->getData('margin')) ?>;">
+    <div class="mf-label-container">
+        <div class="mf-label">
+            <div class="mf-label-wrapper">
+                <span class="mf-label-text_or_html">
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .html-preview {
+        background-image: url('<?= $escaper->escapeHtml($placeholderImage) ?>');
+        background-size: cover;
+        z-index: 900;
+        position: fixed;
+        right: 10px;
+        width: 200px;
+        height: 200px;
+        border: 1px solid #ccc;
+    }
+</style>

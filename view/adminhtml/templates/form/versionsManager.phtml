@@ -30,8 +30,6 @@ if ($getModuleVersion->execute('Magefan_ProductLabelExtra')) {
             'Extra': [
                 '[name=\"customer_group_ids\"]',
                 '[name=discard_subsequent_rules]',
-                '[data-index=\"product_list\"] [data-mf-type=\"1\"]',
-                '[data-index=\"product_page\"] [data-mf-type=\"1\"]',
                 '[data-index=\"active_from\"]',
                 '[data-index=\"active_to\"]',
                 '[data-index=\"active_from\"] button',
@@ -86,24 +84,80 @@ if ($getModuleVersion->execute('Magefan_ProductLabelExtra')) {
             observer.observe(document.body, { childList: true, subtree: true });
         },
 
-        showAlert: function (extensionPlan) {
+        /**
+         * Shape labels can be tried (with the preview), but saved only with Extra
+         */
+        initShapesTrial: function () {
+            let isTrialAlertShown = false;
+
+            document.addEventListener('click', function (event) {
+                if (event.target.closest('.page-actions .save') && versionsManager.isShapeLabelUsed()) {
+                    versionsManager.showAlert('Extra');
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                } else if (!isTrialAlertShown && event.target.closest('[data-mf-type=\"1\"]')) {
+                    isTrialAlertShown = true;
+                    versionsManager.showAlert(
+                        'Extra',
+                        'Try Shapes',
+                        'Choose any shape, change its colors, icon and animation and see the result in the preview. '
+                            + 'Saving Shape labels is available in the <strong>Extra</strong> plan.',
+                        'Try Shapes'
+                    );
+                }
+            }, true);
+        },
+
+        isShapeLabelUsed: function () {
+            const body = document.body;
+
+            return body.getAttribute('data_label_type') == '1'
+                || (body.getAttribute('data_pp_label_type') == '1'
+                    && !body.classList.contains('use_the_same_label_for_product_page'));
+        },
+
+        /**
+         * @param {string} extensionPlan
+         * @param {string} [title]
+         * @param {string} [content]
+         * @param {string} [closeButtonText] text of a button that only closes the popup
+         */
+        showAlert: function (extensionPlan, title, content, closeButtonText) {
             require(['jquery', 'Magento_Ui/js/modal/alert'], function($, alert) {
-                alert({
-                    title: 'Upgrade to use this option.',
-                    content: 'This feature is available in <strong>' + extensionPlan + '</strong> plan only.',
-                    buttons: [{
-                        text: 'Upgrade Plan Now',
-                        class: 'action primary accept',
+                const buttons = [{
+                    text: 'Upgrade Plan Now',
+                    class: 'action primary accept',
+                    click: function () {
+                        window.open('https://magefan.com/magento-2-product-labels/pricing?utm_source=admin&utm_medium=config&utm_campaign=upgrade-popup');
+                    }
+                }];
+
+                if (closeButtonText) {
+                    buttons.unshift({
+                        text: closeButtonText,
+                        class: 'action secondary',
                         click: function () {
-                            window.open('https://magefan.com/magento-2-product-labels/pricing?utm_source=admin&utm_medium=config&utm_campaign=upgrade-popup');
+                            this.closeModal();
                         }
-                    }]
+                    });
+                }
+
+                alert({
+                    title: title || 'Upgrade to use this option.',
+                    content: content
+                        || 'This feature is available in <strong>' + extensionPlan + '</strong> plan only.',
+                    buttons: buttons
                 });
             });
         }
     };
 
     versionsManager.initListener();
+    versionsManager.initShapesTrial();
    "; ?>
+
+<style>
+    .mf-shapes-trial {display: block !important;}
+</style>
 
 <?= /* @noEscape */ $mfSecureRenderer->renderTag('script', [], $script, false) ?>

@@ -1,0 +1,409 @@
+<!--
+/**
+ * Copyright © Magefan (support@magefan.com). All rights reserved.
+ * Please visit Magefan.com for license details (https://magefan.com/end-user-license-agreement).
+ */
+-->
+
+<!-- shown by versionsManager.phtml when Product Label Extra is not installed -->
+<div class="mf-shapes-trial message message-warning">
+    <strong data-bind="i18n: 'Trial mode.'"></strong>
+    <span data-bind="i18n: 'Try any shape and see it in the preview. Saving Shape labels is available in the Extra plan.'"></span>
+    <a class="action-primary" href="https://magefan.com/magento-2-product-labels/pricing?utm_source=admin&utm_medium=shapes&utm_campaign=upgrade" target="_blank" data-bind="i18n: 'Upgrade Plan'"></a>
+</div>
+
+<!-- the form builder changes the shape here, see shapeFormBuilder.js -->
+<div class="hidden-textarea-content" style="display: none"></div>
+
+<div class="shapesFormWrapper" afterRender="onRender">
+    <div class="propertyWrapper shape-text">
+        <label for="shape-text" data-bind="i18n: 'Shape Text:'"></label>
+        <input type="text" id="shape-text" name="shape-text">
+        <div class="shape-text-notice" data-bind="i18n: '(Extra) You may also use product attributes here: {price}, {special_price}, {save_discount_percent}, {mfdc_stock_qty} (quantity in stock).'"></div>
+    </div>
+
+    <form class="cssForm"></form>
+
+    <div class="action-buttons">
+        <button class="secondary" style="margin-right: 5px;" data-bind="click: addNewProperty, i18n: 'Add New Property'"></button>
+        <button class="secondary" data-bind="click: goToEditHtmlTab, i18n: 'Edit HTML'"></button>
+        <button class="secondary" data-bind="click: hideShapeForm, i18n: 'Remove Shape'" style="float: right;"></button>
+    </div>
+</div >
+
+<div class="admin__fieldset">
+    <div class="admin__field">
+        <div class="admin__field-label"></div>
+        <div class="admin__field-control">
+            <div class="shapes-filter">
+                <button type="button" data-filter="" class="selected" data-bind="click: filterShapes, i18n: 'All'"></button>
+                <button type="button" data-filter="sale" data-bind="click: filterShapes, i18n: 'Sale'"></button>
+                <button type="button" data-filter="new" data-bind="click: filterShapes, i18n: 'New'"></button>
+                <button type="button" data-filter="popular" data-bind="click: filterShapes, i18n: 'Popular'"></button>
+                <button type="button" data-filter="stock" data-bind="click: filterShapes, i18n: 'Stock'"></button>
+                <button type="button" data-filter="delivery" data-bind="click: filterShapes, i18n: 'Delivery'"></button>
+                <button type="button" data-filter="eco" data-bind="click: filterShapes, i18n: 'Eco'"></button>
+            </div>
+            <div class="shapes">
+                <div class="shape-wrapper" data-tags="new" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-pill" style="--mfpl-bg: #e4002b; color: #fff;">
+                        <div class="sp-content">New</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="sale" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-pill" style="--mfpl-bg: #e4002b; color: #fff; animation-name: mfpl-glow;">
+                        <div class="sp-content">Last chance</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="delivery" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-pill" style="--mfpl-bg: #2da44e; color: #fff; --mfpl-icon: var(--mfpl-i-truck);">
+                        <div class="sp-content">Free shipping</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="popular" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-pill" style="--mfpl-bg: #111111; color: #fff; --mfpl-icon: var(--mfpl-i-star); --mfpl-icon-right: var(--mfpl-i-star);">
+                        <div class="sp-content">Bestseller</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="new" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-pill" style="--mfpl-bg: #8250df; color: #fff; --mfpl-icon: var(--mfpl-i-sparkle); animation-name: mfpl-bounce;">
+                        <div class="sp-content">New</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="sale" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-badge" style="--mfpl-bg: #e4002b; color: #fff;">
+                        <div class="sp-content">Sale</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="sale" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-badge" style="--mfpl-bg: #111111; color: #fff; --mfpl-icon: var(--mfpl-i-bolt); animation-name: mfpl-wiggle;">
+                        <div class="sp-content">Flash sale</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="delivery" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-badge" style="--mfpl-bg: #f5b400; color: #1f2328;">
+                        <div class="sp-content">Only online</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="delivery" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-badge" style="--mfpl-bg: #d63384; color: #fff; --mfpl-icon: var(--mfpl-i-gift);">
+                        <div class="sp-content">Gift</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="popular" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-badge" style="--mfpl-bg: #f5b400; color: #1f2328; --mfpl-icon: var(--mfpl-i-crown);">
+                        <div class="sp-content">Top rated</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="delivery" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-badge" style="--mfpl-bg: #0a7f43; color: #fff; --mfpl-icon: var(--mfpl-i-shield);">
+                        <div class="sp-content">Warranty</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="delivery" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-badge" style="--mfpl-bg: #2da44e; color: #fff; --mfpl-icon-top: var(--mfpl-i-truck);">
+                        <div class="sp-content">Free<br>shipping</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="new" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-outline" style="--mfpl-bg: #111111;">
+                        <div class="sp-content">Limited</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="new" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-outline" style="--mfpl-bg: #1f6feb; --mfpl-icon: var(--mfpl-i-clock);">
+                        <div class="sp-content">Pre-order</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="stock" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-outline" style="--mfpl-bg: #6e7781;">
+                        <div class="sp-content">Sold out</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="sale" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-outline" style="--mfpl-bg: #e4002b; --mfpl-icon: var(--mfpl-i-percent);">
+                        <div class="sp-content">Extra 10%</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="delivery" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-outline" style="--mfpl-bg: #1f6feb; --mfpl-icon-right: var(--mfpl-i-return);">
+                        <div class="sp-content">Free returns</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="eco" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-soft" style="--mfpl-bg: #2da44e; --mfpl-icon: var(--mfpl-i-leaf);">
+                        <div class="sp-content">Eco friendly</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="new" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-soft" style="--mfpl-bg: #8250df; --mfpl-icon: var(--mfpl-i-sparkle);">
+                        <div class="sp-content">New</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="new" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-soft" style="--mfpl-bg: #1f6feb; --mfpl-icon: var(--mfpl-i-package);">
+                        <div class="sp-content">Pre-order</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="sale" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-soft" style="--mfpl-bg: #e4002b;">
+                        <div class="sp-content">-15%</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="sale" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-discount" style="--mfpl-bg: #e4002b; color: #fff;">
+                        <div class="sp-content">-25%<br>off</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="sale" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-discount" style="--mfpl-bg: #111111; color: #fff;">
+                        <div class="sp-content">$10<br>save</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="sale" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-discount" style="--mfpl-bg: #111111; color: #fff; --mfpl-icon: var(--mfpl-i-bolt);">
+                        <div class="sp-content">-30%<br>flash</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="sale" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-circle" style="--mfpl-bg: #1f6feb; color: #fff;">
+                        <div class="sp-content">-30%<br>today</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="sale" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-circle" style="--mfpl-bg: #8250df; color: #fff;">
+                        <div class="sp-content">2+1<br>free</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="popular" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-circle" style="--mfpl-bg: #e4002b; color: #fff; --mfpl-icon: var(--mfpl-i-heart); animation-name: mfpl-beat;">
+                        <div class="sp-content"></div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="popular" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-circle" style="--mfpl-bg: #1f6feb; color: #fff; --mfpl-icon: var(--mfpl-i-star);">
+                        <div class="sp-content">4.9<br>rating</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="sale" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-circle" style="--mfpl-bg: #1f6feb; color: #fff; --mfpl-icon-top: var(--mfpl-i-snowflake);">
+                        <div class="sp-content">-20%</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="sale" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-burst" style="--mfpl-bg: #f5b400; color: #1f2328;">
+                        <div class="sp-content">-40%<br>off</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="sale" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-burst" style="--mfpl-bg: #e4002b; color: #fff;">
+                        <div class="sp-content">-50%<br>sale</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="eco" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-tag" style="--mfpl-bg: #0a7f43; color: #fff;">
+                        <div class="sp-content">Eco</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="popular" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-flag" style="--mfpl-bg: #6d28d9; color: #fff;">
+                        <div class="sp-content">Bestseller</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="eco" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-flag" style="--mfpl-bg: #2da44e; color: #fff; --mfpl-icon: var(--mfpl-i-leaf);">
+                        <div class="sp-content">Vegan</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="new" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-bubble" style="--mfpl-bg: #1f6feb; color: #fff;">
+                        <div class="sp-content">New!</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="popular" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-bubble" style="--mfpl-bg: #f5b400; color: #1f2328; --mfpl-icon: var(--mfpl-i-heart);">
+                        <div class="sp-content">Loved</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="new" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-bubble" style="--mfpl-bg: #8250df; color: #fff; --mfpl-icon: var(--mfpl-i-eye);">
+                        <div class="sp-content">Trending</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="popular" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-bookmark" style="--mfpl-bg: #111111; color: #fff;">
+                        <div class="sp-content">top<br>5</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="popular" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-bookmark" style="--mfpl-bg: #ff7a00; color: #fff;">
+                        <div class="sp-content">best<br>#1</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="popular" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-bookmark" style="--mfpl-bg: #f5b400; color: #1f2328; --mfpl-icon-top: var(--mfpl-i-trophy);">
+                        <div class="sp-content">top<br>1</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="sale" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-gradient" style="--mfpl-bg: #e4002b; --mfpl-bg2: #ff7a00; color: #fff;">
+                        <div class="sp-content">Hot deal</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="sale" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-gradient" style="--mfpl-bg: #111111; --mfpl-bg2: #e4002b; color: #fff; --mfpl-icon: var(--mfpl-i-bolt);">
+                        <div class="sp-content">Black Friday</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="new" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-gradient" style="--mfpl-bg: #8250df; --mfpl-bg2: #1f6feb; color: #fff;">
+                        <div class="sp-content">New in</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="sale" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-gradient" style="--mfpl-bg: #e4002b; --mfpl-bg2: #ff7a00; color: #fff; --mfpl-icon: var(--mfpl-i-fire);">
+                        <div class="sp-content">Hot</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="stock" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-stock" style="--mfpl-bg: #e4002b; color: #7a3e00;">
+                        <div class="sp-content">Low stock</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="stock" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-stock" style="--mfpl-bg: #2da44e; color: #0a5c2b;">
+                        <div class="sp-content">Back in stock</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="stock" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-stock" style="--mfpl-bg: #2da44e; color: #0a5c2b; --mfpl-icon-right: var(--mfpl-i-check);">
+                        <div class="sp-content">In stock</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="stock" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-stock" style="--mfpl-bg: #e4002b; color: #7a3e00;">
+                        <div class="sp-content">Only {mfdc_stock_qty} left</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="stock" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-stock" style="--mfpl-bg: #e4002b; color: #7a3e00; --mfpl-icon-right: var(--mfpl-i-fire);">
+                        <div class="sp-content">Hurry! Only {mfdc_stock_qty} left</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="stock" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-stock" style="--mfpl-bg: #2da44e; color: #0a5c2b;">
+                        <div class="sp-content">In stock 20+</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="sale" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-corner" style="--mfpl-bg: #e4002b; color: #fff;">
+                        <div class="sp-content">-25%</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="new" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-corner" style="--mfpl-bg: #2da44e; color: #fff;">
+                        <div class="sp-content">New</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="sale" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-ribbon" style="--mfpl-bg: #e4002b; color: #fff;">
+                        <div class="sp-content">Sale</div>
+                    </div>
+                </div>
+
+                <div class="shape-wrapper" data-tags="new" data-bind="click: selectShape">
+                    <div class="shape mfpl mfpl-ribbon" style="--mfpl-bg: #111111; color: #fff;">
+                        <div class="sp-content">Limited</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .mf-shapes-trial {display: none; margin-bottom: 15px; font-size: 14px;}
+    .mf-shapes-trial .action-primary {margin-left: 10px; padding: 5px 14px; text-decoration: none; display: inline-block;}
+    .shapesFormWrapper {border-radius: 10px; border: 1px solid #ccc;}
+    .shapesFormWrapper label {font-size: 12px; display: flex; justify-content: space-between; gap: 10px;}
+    .shapesFormWrapper label .prop-name {color: #999; font-size: 11px;}
+    .shapesFormWrapper input, .shapesFormWrapper select { margin-top: 5px; display: block; padding: 5px 10px; box-sizing: border-box; border: 1px solid #ccc !important; width: 100%; height: 32px; font-size: 13px;}
+    .shapesFormWrapper .sp-replacer {margin-left: 15px;}
+    .shapesFormWrapper .propertyWrapper {width: calc(50% - 10px);}
+    .shapesFormWrapper .propertyWrapper.shape-text {width: calc(100% - 20px);margin: 10px;}
+    .shapesFormWrapper .propertyWrapper.icons-wrapper {width: 100%;}
+    .shapesFormWrapper .icon-positions {display: flex; gap: 6px; margin-top: 5px;}
+    .shapesFormWrapper .icon-positions button {height: 30px; padding: 0 12px; border: 1px solid #ccc; border-radius: 6px; background: #fff; color: #333; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;}
+    .shapesFormWrapper .icon-positions button.selected {border-color: #eb5202; box-shadow: 0 0 0 1px #eb5202;}
+    .shapesFormWrapper .icon-positions i {width: 14px; height: 14px; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;}
+    .shapesFormWrapper .icon-positions i.no-icon {background: none; -webkit-mask: none; mask: none; border: 1px dashed #bbb; border-radius: 3px; box-sizing: border-box;}
+    .shapesFormWrapper .icon-picker {display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;}
+    .shapesFormWrapper .icon-picker button {width: 34px; height: 34px; padding: 0; border: 1px solid #ccc; border-radius: 6px; background: #fff; color: #333; cursor: pointer; display: flex; align-items: center; justify-content: center;}
+    .shapesFormWrapper .icon-picker button:hover {border-color: #888;}
+    .shapesFormWrapper .icon-picker button.selected {border-color: #eb5202; box-shadow: 0 0 0 1px #eb5202;}
+    .shapesFormWrapper .icon-picker button:after {content: ""; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;}
+    .shapesFormWrapper .icon-picker button.no-icon:after {background: none; -webkit-mask: none; mask: none; width: 16px; height: 16px; border: 2px solid #999; border-radius: 50%; box-sizing: border-box; background: linear-gradient(45deg, transparent 45%, #999 45%, #999 55%, transparent 55%);}
+    .shapesFormWrapper .action-buttons {margin-top: 10px; opacity: 0.8; margin: 20px 10px;}
+    .shapesFormWrapper .shape-text-notice {margin-top: 10px; font-size: 10px; background-color: #fffbbb; padding: 10px;}
+
+    .shapesFormWrapper .cssForm {padding: 10px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;}
+
+    .shapes {display: flex;flex-wrap: wrap;gap: 10px;}
+    .shapes-filter {display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;}
+    .shapes-filter button {padding: 5px 14px; border: 1px solid #ccc; border-radius: 999px; background: #fff; color: #333; font-size: 12px; cursor: pointer;}
+    .shapes-filter button.selected {background: #514943; border-color: #514943; color: #fff;}
+    .shapes .shape-wrapper {width: 120px; height: 120px; border: 1px solid #ccc; border-radius: 15px; display: flex; align-items: center; justify-content: center;}
+    .shapes .shape-wrapper {overflow: hidden; --mfpl-size: .85;}
+</style>
