@@ -19,18 +19,21 @@ class Container
     protected $config;
 
     /**
+     * Constructor
+     *
      * @param Config $config
      */
     public function __construct(
         Config $config
-    )
-    {
+    ) {
         $this->config = $config;
     }
 
     /**
-     * @param $subject
-     * @param $result
+     * After to html
+     *
+     * @param \MageSuite\ProductTile\Block\Tile\Container $subject
+     * @param string $result
      * @return mixed|string
      */
     public function afterToHtml($subject, $result)

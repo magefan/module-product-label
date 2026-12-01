@@ -28,6 +28,8 @@ class Images extends Action implements HttpGetActionInterface
     private $imageLibrary;
 
     /**
+     * Constructor
+     *
      * @param Context $context
      * @param ImageLibrary $imageLibrary
      */

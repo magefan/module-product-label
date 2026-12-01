@@ -24,6 +24,8 @@ class LabelCss extends Template
     protected $config;
 
     /**
+     * Constructor
+     *
      * @param Context $context
      * @param Config $config
      * @param array $data
@@ -32,12 +34,16 @@ class LabelCss extends Template
         Context $context,
         Config $config,
         array $data = []
-    )
-    {
+    ) {
         $this->config = $config;
         parent::__construct($context, $data);
     }
 
+    /**
+     * Get config
+     *
+     * @return Config
+     */
     public function getConfig(): Config
     {
         return $this->config;

@@ -6,13 +6,11 @@
 
 namespace Magefan\ProductLabel\Block\Adminhtml\System\Config\Form;
 
-/**
- * Class Info
- */
 class Info extends \Magefan\Community\Block\Adminhtml\System\Config\Form\Info
 {
     /**
      * Return extension url
+     *
      * @return string
      */
     protected function getModuleUrl()
@@ -22,6 +20,7 @@ class Info extends \Magefan\Community\Block\Adminhtml\System\Config\Form\Info
 
     /**
      * Return extension title
+     *
      * @return string
      */
     protected function getModuleTitle()
@@ -30,6 +29,8 @@ class Info extends \Magefan\Community\Block\Adminhtml\System\Config\Form\Info
     }
 
     /**
+     * Render
+     *
      * @param \Magento\Framework\Data\Form\Element\AbstractElement $element
      * @return string
      */
@@ -39,6 +40,8 @@ class Info extends \Magefan\Community\Block\Adminhtml\System\Config\Form\Info
     }
 
     /**
+     * Process hyva
+     *
      * @return string
      */
     private function processHyva()

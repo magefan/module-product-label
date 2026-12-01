@@ -11,9 +11,6 @@ use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
 use Magento\Framework\Serialize\SerializerInterface;
 
-/**
- * Class Config
- */
 class Config
 {
     /**
@@ -34,25 +31,28 @@ class Config
     /**
      * Extension enabled config path
      */
-    const XML_PATH_EXTENSION_ENABLED = 'mfproductlabel/general/enabled';
+    public const XML_PATH_EXTENSION_ENABLED = 'mfproductlabel/general/enabled';
 
-    const XML_PATH_GENERAL_LABELS_PER_PRODUCT = 'mfproductlabel/general/labels_per_product';
+    public const XML_PATH_GENERAL_LABELS_PER_PRODUCT = 'mfproductlabel/general/labels_per_product';
 
-    const XML_PATH_GENERAL_CSS_CLASS_PARENT_LABEL_CONTAINER = 'mfproductlabel/general/css_class_parent_label_container';
+    public const XML_PATH_GENERAL_CSS_CLASS_PARENT_LABEL_CONTAINER =
+        'mfproductlabel/general/css_class_parent_label_container';
 
-    const XML_PATH_GENERAL_PRODUCT_PAGE_CONTAINER_SELECTOR = 'mfproductlabel/general/pp_selector';
+    public const XML_PATH_GENERAL_PRODUCT_PAGE_CONTAINER_SELECTOR = 'mfproductlabel/general/pp_selector';
 
-    const XML_PATH_GENERAL_LIST_PAGE_CONTAINER_SELECTOR = 'mfproductlabel/general/pl_selector';
+    public const XML_PATH_GENERAL_LIST_PAGE_CONTAINER_SELECTOR = 'mfproductlabel/general/pl_selector';
 
-    const XML_PATH_EXCLUDE_PAGE_TYPES = 'mfproductlabel/general/exclude_page_types';
+    public const XML_PATH_EXCLUDE_PAGE_TYPES = 'mfproductlabel/general/exclude_page_types';
 
-    const XML_PATH_CUSTOM_POSITIONS = 'mfproductlabel/general/custom_positions';
+    public const XML_PATH_CUSTOM_POSITIONS = 'mfproductlabel/general/custom_positions';
 
-    const XML_PATH_RULE_VALIDATION_SCOPE = 'mfproductlabel/general/rule_validation_scope';
+    public const XML_PATH_RULE_VALIDATION_SCOPE = 'mfproductlabel/general/rule_validation_scope';
 
-    const SPLITTERS_FOR_CUSTOM_POSITIONS = '<!--mfcp_splitter--!>';
+    public const SPLITTERS_FOR_CUSTOM_POSITIONS = '<!--mfcp_splitter--!>';
 
     /**
+     * Constructor
+     *
      * @param ScopeConfigInterface $scopeConfig
      * @param SerializerInterface $serializer
      */
@@ -67,6 +67,7 @@ class Config
     /**
      * Retrieve true if product label module is enabled
      *
+     * @param int|string|null $storeId
      * @return bool
      */
     public function isEnabled($storeId = null): bool
@@ -75,7 +76,9 @@ class Config
     }
 
     /**
-     * @param $storeId
+     * Get labels per product
+     *
+     * @param int|string|null $storeId
      * @return int
      */
     public function getLabelsPerProduct($storeId = null): int
@@ -83,12 +86,23 @@ class Config
         return (int)$this->getConfig(self::XML_PATH_GENERAL_LABELS_PER_PRODUCT, $storeId);
     }
 
-
+    /**
+     * Get product page container selector
+     *
+     * @param mixed $storeId
+     * @return string
+     */
     public function getProductPageContainerSelector($storeId = null): string
     {
         return (string)$this->getConfig(self::XML_PATH_GENERAL_PRODUCT_PAGE_CONTAINER_SELECTOR, $storeId);
     }
 
+    /**
+     * Get product list container selector
+     *
+     * @param mixed $storeId
+     * @return string
+     */
     public function getProductListContainerSelector($storeId = null): string
     {
         return (string)$this->getConfig(self::XML_PATH_GENERAL_LIST_PAGE_CONTAINER_SELECTOR, $storeId);
@@ -96,8 +110,9 @@ class Config
 
     /**
      * Retrieve store config value
+     *
      * @param string $path
-     * @param null $storeId
+     * @param int|string|null $storeId
      * @return mixed
      */
     public function getConfig($path, $storeId = null)
@@ -110,6 +125,8 @@ class Config
     }
 
     /**
+     * Get exclude page types
+     *
      * @return array
      */
     public function getExcludePageTypes(): array
@@ -120,6 +137,8 @@ class Config
     }
 
     /**
+     * Get custom positions
+     *
      * @return array
      */
     public function getCustomPositions(): array
@@ -142,6 +161,8 @@ class Config
     }
 
     /**
+     * Get rule validation scope
+     *
      * @return int
      */
     public function getRuleValidationScope(): int

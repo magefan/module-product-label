@@ -11,15 +11,16 @@ namespace Magefan\ProductLabel\Model\ResourceModel\Rule;
 use Magefan\ProductLabel\Api\RuleCollectionInterface;
 use Magento\Framework\Model\ResourceModel\Db\Collection\AbstractCollection;
 
-/**
- * Class Collection
- */
-class Collection extends \Magento\Framework\Model\ResourceModel\Db\Collection\AbstractCollection  implements RuleCollectionInterface
+class Collection extends AbstractCollection implements RuleCollectionInterface
 {
     /**
      * @var string
      */
     protected $_idFieldName = 'id';
+
+    /**
+     * @var int|null
+     */
     protected $_storeId;
 
     /**
@@ -78,7 +79,8 @@ class Collection extends \Magento\Framework\Model\ResourceModel\Db\Collection\Ab
                     $item->setData('store_ids', $result[$ruleId]);
                     
                     if ($item->getData('apply_by')) {
-                        $item->setData('apply_by',
+                        $item->setData(
+                            'apply_by',
                             explode(',', $item->getData('apply_by'))
                         );
                     }
@@ -91,6 +93,7 @@ class Collection extends \Magento\Framework\Model\ResourceModel\Db\Collection\Ab
 
     /**
      * Add status filter to collection
+     *
      * @return $this
      */
     public function addActiveFilter()
@@ -100,6 +103,7 @@ class Collection extends \Magento\Framework\Model\ResourceModel\Db\Collection\Ab
 
     /**
      * Add customer group filter to collection
+     *
      * @param array|int|null $groupId
      * @return $this
      */
@@ -140,8 +144,9 @@ class Collection extends \Magento\Framework\Model\ResourceModel\Db\Collection\Ab
 
     /**
      * Add store filter to collection
-     * @param array|int|\Magento\Store\Model\Store  $store
-     * @param boolean $withAdmin
+     *
+     * @param array|int|\Magento\Store\Model\Store $store
+     * @param bool $withAdmin
      * @return $this
      */
     public function addStoreFilter($store, $withAdmin = true)

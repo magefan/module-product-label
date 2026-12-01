@@ -7,18 +7,15 @@ declare(strict_types=1);
 
 namespace Magefan\ProductLabel\Model\Config\Source;
 
-/**
- * Class ApplyByOptions
- */
 class ApplyByOptions implements \Magento\Framework\Data\OptionSourceInterface
 {
-    const ALL_EVENTS = 0;
-    const ON_PRODUCT_SAVE = 1;
-    const CRON = 2;
-    const MANUALLY = 3;
+    public const ALL_EVENTS = 0;
+    public const ON_PRODUCT_SAVE = 1;
+    public const CRON = 2;
+    public const MANUALLY = 3;
 
     /**
-     * {@inheritdoc}
+     * @inheritdoc
      */
     public function toOptionArray()
     {
@@ -30,4 +27,3 @@ class ApplyByOptions implements \Magento\Framework\Data\OptionSourceInterface
         ];
     }
 }
-

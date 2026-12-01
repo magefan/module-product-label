@@ -33,6 +33,8 @@ class ProductLabel
     protected $getModuleVersion;
 
     /**
+     * Constructor
+     *
      * @param ProductLabelAction $productLabelAction
      * @param Config $config
      * @param GetModuleVersionInterface $getModuleVersion
@@ -48,6 +50,8 @@ class ProductLabel
     }
 
     /**
+     * Execute action
+     *
      * @return void
      */
     public function execute(): void

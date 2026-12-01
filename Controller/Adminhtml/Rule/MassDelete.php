@@ -12,15 +12,12 @@ use Magento\Backend\App\Action\Context;
 use Magento\Ui\Component\MassAction\Filter;
 use Magefan\ProductLabel\Api\RuleCollectionInterfaceFactory as CollectionFactory;
 
-/**
- * Class MassDelete
- */
 class MassDelete extends \Magento\Backend\App\Action
 {
     /**
      * Authorization level of a basic admin session
      */
-    const ADMIN_RESOURCE = 'Magefan_ProductLabel::rule';
+    public const ADMIN_RESOURCE = 'Magefan_ProductLabel::rule';
 
     /**
      * @var Filter
@@ -33,6 +30,8 @@ class MassDelete extends \Magento\Backend\App\Action
     protected $collectionFactory;
 
     /**
+     * Constructor
+     *
      * @param Context $context
      * @param Filter $filter
      * @param CollectionFactory $collectionFactory

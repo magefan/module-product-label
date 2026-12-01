@@ -22,10 +22,6 @@ use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Framework\Reflection\DataObjectProcessor;
 use Magento\Store\Model\StoreManagerInterface;
 
-/**
- * Class RuleRepository
- * @package Magefan\ProductLabel\Model
- */
 class RuleRepository implements RuleRepositoryInterface
 {
 
@@ -85,6 +81,8 @@ class RuleRepository implements RuleRepositoryInterface
     protected $extensibleDataObjectConverter;
 
     /**
+     * Constructor
+     *
      * @param ResourceRule $resource
      * @param RuleFactory $ruleFactory
      * @param RuleInterfaceFactory $dataRuleFactory
@@ -124,6 +122,8 @@ class RuleRepository implements RuleRepositoryInterface
     }
 
     /**
+     * Save
+     *
      * @param \Magefan\ProductLabel\Api\Data\RuleInterface $rule
      * @return \Magefan\ProductLabel\Api\Data\RuleInterface
      * @throws CouldNotSaveException
@@ -143,6 +143,8 @@ class RuleRepository implements RuleRepositoryInterface
     }
 
     /**
+     * Get
+     *
      * @param string $ruleId
      * @return \Magefan\ProductLabel\Api\Data\RuleInterface
      * @throws NoSuchEntityException
@@ -159,6 +161,8 @@ class RuleRepository implements RuleRepositoryInterface
     }
 
     /**
+     * Get list
+     *
      * @param \Magento\Framework\Api\SearchCriteriaInterface $criteria
      * @return \Magefan\ProductLabel\Api\Data\RuleSearchResultsInterface
      */
@@ -187,6 +191,8 @@ class RuleRepository implements RuleRepositoryInterface
     }
 
     /**
+     * Delete
+     *
      * @param \Magefan\ProductLabel\Api\Data\RuleInterface $rule
      * @return bool
      * @throws CouldNotDeleteException
@@ -208,6 +214,8 @@ class RuleRepository implements RuleRepositoryInterface
     }
 
     /**
+     * Delete by id
+     *
      * @param string $ruleId
      * @return bool
      * @throws CouldNotDeleteException

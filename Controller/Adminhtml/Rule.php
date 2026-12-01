@@ -7,18 +7,13 @@ declare(strict_types=1);
 
 namespace Magefan\ProductLabel\Controller\Adminhtml;
 
-/**
- * Class Rule
- */
 class Rule extends Actions
 {
     /**
-     * Form session key
      * @var string
      */
     protected $_formSessionKey  = 'mfproductlabel_rule_form_data';
     /**
-     * Allowed Key
      * @var string
      */
     protected $_allowedKey      = 'Magefan_ProductLabel::rule';
@@ -26,7 +21,7 @@ class Rule extends Actions
      * Model class name
      * @var string
      */
-    protected $_modelClass      = 'Magefan\ProductLabel\Model\Rule';
+    protected $_modelClass      = \Magefan\ProductLabel\Model\Rule::class;
     /**
      * Active menu key
      * @var string

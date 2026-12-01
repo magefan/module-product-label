@@ -16,6 +16,11 @@ use Magento\Framework\Controller\ResultFactory;
 class Upload extends \Magento\Catalog\Controller\Adminhtml\Category\Image\Upload
 {
 
+    /**
+     * Execute action
+     *
+     * @return mixed
+     */
     public function execute()
     {
         try {

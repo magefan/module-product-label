@@ -10,15 +10,19 @@ namespace Magefan\ProductLabel\Api;
 interface GetLabelsInterface
 {
     /**
+     * Execute action
+     *
      * @param array $productIds
-     * @param $idsUseForProductPage
+     * @param array $productIdsForProductPage
      * @return array
      */
     public function execute(array $productIds, array $productIdsForProductPage = []): array;
 
     /**
-     * @param $rules
-     * @param $productRuleIds
+     * Get available product labels
+     *
+     * @param \Magefan\ProductLabel\Model\Rule[]|\Magefan\ProductLabel\Model\ResourceModel\Rule\Collection $rules
+     * @param array $productRuleIds
      * @param bool $forProductPage
      * @return array
      */

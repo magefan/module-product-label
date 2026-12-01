@@ -31,6 +31,8 @@ class Gallery
     protected $breezeThemeDetection;
 
     /**
+     * Constructor
+     *
      * @param Config $config
      * @param HyvaThemeDetectionInterface $hyvaThemeDetection
      * @param BreezeThemeDetectionInterface $breezeThemeDetection
@@ -46,8 +48,10 @@ class Gallery
     }
 
     /**
-     * @param $subject
-     * @param $result
+     * After to html
+     *
+     * @param \Magento\Catalog\Block\Product\View\Gallery $subject
+     * @param string $result
      * @return mixed|string
      */
     public function afterToHtml($subject, $result)
@@ -68,6 +72,8 @@ class Gallery
     }
 
     /**
+     * Add mf label container to image wrapper tag
+     *
      * @param string $html
      * @param int $productId
      * @return string

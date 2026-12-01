@@ -9,12 +9,12 @@ namespace Magefan\ProductLabel\Api\Data;
 
 /**
  * Interface RuleInterface
- * @package Magefan\ProductLabel\Api\Data
  */
 interface RuleInterface extends \Magento\Framework\Api\ExtensibleDataInterface
 {
     /**
      * Get name
+     *
      * @return mixed
      */
     public function getLabelData();

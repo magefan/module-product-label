@@ -14,9 +14,6 @@ use Magento\Store\Model\StoreManagerInterface;
 use Magento\Framework\Data\Collection\AbstractDb;
 use Magefan\ProductLabel\Api\Data\RuleInterface;
 
-/**
- * Class Rule
- */
 class Rule extends \Magento\Framework\Model\AbstractModel implements RuleInterface
 {
     /**
@@ -40,10 +37,14 @@ class Rule extends \Magento\Framework\Model\AbstractModel implements RuleInterfa
      */
     protected $_eventObject = 'rule';
 
+    /**
+     * @var array
+     */
     protected $labelData;
 
     /**
      * Rule constructor.
+     *
      * @param Context $context
      * @param Registry $registry
      * @param StoreManagerInterface $storeManager
@@ -58,18 +59,24 @@ class Rule extends \Magento\Framework\Model\AbstractModel implements RuleInterfa
         ?AbstractResource $resource = null,
         ?AbstractDb $resourceCollection = null,
         array $data = []
-    )
-    {
+    ) {
         $this->storeManager = $storeManager;
         parent::__construct($context, $registry, $resource, $resourceCollection, $data);
     }
 
+    /**
+     * Initialize resource model
+     *
+     * @return void
+     */
     protected function _construct()
     {
         $this->_init(\Magefan\ProductLabel\Model\ResourceModel\Rule::class);
     }
 
     /**
+     * Get own title
+     *
      * @param bool $plural
      * @return string
      */
@@ -80,6 +87,7 @@ class Rule extends \Magento\Framework\Model\AbstractModel implements RuleInterfa
 
     /**
      * Retrieve image url
+     *
      * @return string
      * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
@@ -99,6 +107,7 @@ class Rule extends \Magento\Framework\Model\AbstractModel implements RuleInterfa
 
     /**
      * Retrieve media url
+     *
      * @param string $file
      * @return string
      * @throws \Magento\Framework\Exception\NoSuchEntityException
@@ -110,6 +119,8 @@ class Rule extends \Magento\Framework\Model\AbstractModel implements RuleInterfa
     }
 
     /**
+     * Get label data
+     *
      * @return array
      * @throws \Magento\Framework\Exception\NoSuchEntityException
      */

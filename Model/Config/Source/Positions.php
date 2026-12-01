@@ -9,21 +9,23 @@ namespace Magefan\ProductLabel\Model\Config\Source;
 
 class Positions implements \Magento\Framework\Data\OptionSourceInterface, \Magefan\ProductLabel\Api\PositionsInterface
 {
-    const TOP_CENTER ='top-center';
-    const BOTTOM_CENTER ='bottom-center';
+    public const TOP_CENTER ='top-center';
+    public const BOTTOM_CENTER ='bottom-center';
 
-    const CENTER ='center';
-    const CENTER_LEFT ='center-left';
-    const CENTER_RIGHT ='center-right';
+    public const CENTER ='center';
+    public const CENTER_LEFT ='center-left';
+    public const CENTER_RIGHT ='center-right';
 
-    const TOP_LEFT =  'top-left';
-    const TOP_RIGHT =  'top-right';
-    const BOTTOM_LEFT =  'bottom-left';
-    const BOTTOM_RIGHT =  'bottom-right';
+    public const TOP_LEFT =  'top-left';
+    public const TOP_RIGHT =  'top-right';
+    public const BOTTOM_LEFT =  'bottom-left';
+    public const BOTTOM_RIGHT =  'bottom-right';
 
-    const CUSTOM = 'custom';
+    public const CUSTOM = 'custom';
 
     /**
+     * To option array
+     *
      * @return array[]
      */
     public function toOptionArray():array

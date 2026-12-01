@@ -17,6 +17,7 @@ interface RuleRepositoryInterface
 
     /**
      * Save Rule
+     *
      * @param \Magefan\ProductLabel\Api\Data\RuleInterface $rule
      * @return \Magefan\ProductLabel\Api\Data\RuleInterface
      * @throws \Magento\Framework\Exception\LocalizedException
@@ -27,6 +28,7 @@ interface RuleRepositoryInterface
 
     /**
      * Retrieve Rule
+     *
      * @param string $ruleId
      * @return \Magefan\ProductLabel\Api\Data\RuleInterface
      * @throws \Magento\Framework\Exception\LocalizedException
@@ -35,6 +37,7 @@ interface RuleRepositoryInterface
 
     /**
      * Retrieve Rule matching the specified criteria.
+     *
      * @param \Magento\Framework\Api\SearchCriteriaInterface $searchCriteria
      * @return \Magefan\ProductLabel\Api\Data\RuleSearchResultsInterface
      * @throws \Magento\Framework\Exception\LocalizedException
@@ -45,6 +48,7 @@ interface RuleRepositoryInterface
 
     /**
      * Delete Rule
+     *
      * @param \Magefan\ProductLabel\Api\Data\RuleInterface $rule
      * @return bool true on success
      * @throws \Magento\Framework\Exception\LocalizedException
@@ -55,6 +59,7 @@ interface RuleRepositoryInterface
 
     /**
      * Delete Rule by ID
+     *
      * @param string $ruleId
      * @return bool true on success
      * @throws \Magento\Framework\Exception\NoSuchEntityException

@@ -9,9 +9,6 @@ namespace Magefan\ProductLabel\Controller\Adminhtml\Rule;
 
 use Magefan\ProductLabel\Controller\Adminhtml\Rule;
 
-/**
- * Class Index
- */
 class Index extends Rule
 {
 

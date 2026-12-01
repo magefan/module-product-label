@@ -13,17 +13,25 @@ use Magefan\ProductLabel\Model\Config;
 
 class Html
 {
-    const COMMENT_PREFIX = '<!--mf_product_label_comment_';
-    const COMMENT_PREFIX_GALLERY = '<!--mf_product_label_gallery_comment_';
-    const COMMENT_SUFFIX = '-->';
-
+    public const COMMENT_PREFIX = '<!--mf_product_label_comment_';
+    public const COMMENT_PREFIX_GALLERY = '<!--mf_product_label_gallery_comment_';
+    public const COMMENT_SUFFIX = '-->';
 
     /**
      * @var GetLabels
      */
     protected $getLabels;
+
+    /**
+     * @var array custom position names per product id
+     */
     protected $mapProductToCustomPosition = [];
 
+    /**
+     * Constructor
+     *
+     * @param GetLabels $getLabels
+     */
     public function __construct(
         GetLabels $getLabels
     ) {
@@ -31,13 +39,15 @@ class Html
     }
 
     /**
+     * Execute action
+     *
      * @param string $output
      * @return string
      * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
     public function execute(string $output): string
     {
-        $isOutputIsJson = $this->json_validate($output);
+        $isOutputIsJson = $this->isJson($output);
         $productIds = $this->getProductIds($output);
 
         $currentPageProductId = $this->getCurrentPageProductId($output);
@@ -74,9 +84,11 @@ class Html
     }
 
     /**
+     * Replace for custom position
+     *
      * @param string $output
      * @param string $replace
-     * @param $productId
+     * @param int|string $productId
      * @return void
      */
     private function replaceForCustomPosition(string &$output, string &$replace, $productId)
@@ -92,13 +104,16 @@ class Html
                 $customPosition = preg_replace('/^<!--(.*)-->$/s', '$1', $customPositionComment);
 
                 if (isset($customPositions[$customPosition])) {
-                    $output = str_replace(self::COMMENT_PREFIX . $productId . '____' . $customPosition .  self::COMMENT_SUFFIX, $label, $output);
+                    $comment = self::COMMENT_PREFIX . $productId . '____' . $customPosition . self::COMMENT_SUFFIX;
+                    $output = str_replace($comment, $label, $output);
                 }
             }
         }
     }
 
     /**
+     * Get current page product id
+     *
      * @param string $html
      * @return int
      */
@@ -119,6 +134,8 @@ class Html
     }
 
     /**
+     * Get product ids
+     *
      * @param string $html
      * @return array
      */
@@ -147,7 +164,15 @@ class Html
         return $productIds;
     }
 
-    private function json_validate($json, $depth = 512, $flags = 0)
+    /**
+     * Check that the string is valid JSON (polyfill of json_validate() of PHP 8.3)
+     *
+     * @param mixed $json
+     * @param int $depth
+     * @param int $flags
+     * @return bool
+     */
+    private function isJson($json, $depth = 512, $flags = 0)
     {
         if (!is_string($json)) {
             return false;

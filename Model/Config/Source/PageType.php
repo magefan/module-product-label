@@ -24,6 +24,8 @@ class PageType implements OptionSourceInterface
     private $options;
 
     /**
+     * Constructor
+     *
      * @param Config $pageConfig
      */
     public function __construct(
@@ -33,6 +35,8 @@ class PageType implements OptionSourceInterface
     }
 
     /**
+     * To option array
+     *
      * @return array
      */
     public function toOptionArray(): array

@@ -16,12 +16,9 @@ use Magento\Framework\App\State;
 use Magento\Framework\App\Area;
 use Magento\Framework\Exception\LocalizedException;
 
-/**
- * Class ProductLabel
- */
 class ProductLabel extends Command
 {
-    const RULE_IDS_PARAM = 'ids';
+    public const RULE_IDS_PARAM = 'ids';
 
     /**
      * @var \Magefan\ProductLabel\Model\Config
@@ -45,18 +42,19 @@ class ProductLabel extends Command
 
     /**
      * ProductLabel constructor.
+     *
      * @param \Magefan\ProductLabel\Model\ProductLabelAction $productLabelAction
      * @param \Magefan\ProductLabel\Model\Config $config
      * @param Escaper $escaper
      * @param State $state
-     * @param null $name
+     * @param string|null $name
      */
     public function __construct(
         \Magefan\ProductLabel\Model\ProductLabelAction $productLabelAction,
         \Magefan\ProductLabel\Model\Config $config,
         Escaper $escaper,
         State $state,
-                                                       $name = null
+        $name = null
     ) {
         $this->config = $config;
         $this->productLabelAction = $productLabelAction;
@@ -66,6 +64,8 @@ class ProductLabel extends Command
     }
 
     /**
+     * Execute action
+     *
      * @param InputInterface $input
      * @param OutputInterface $output
      * @return int
@@ -87,8 +87,12 @@ class ProductLabel extends Command
                 : [];
 
             if ($ruleIDs) {
-                $output->writeln('<info>' . __('The provided rule IDs: %1', '`' . implode(',', $ruleIDs) . '`') . '</info>');
-                $this->productLabelAction->execute(['rule_apply_type' => ApplyByOptions::MANUALLY, 'rule_id' => $ruleIDs]);
+                $output->writeln(
+                    '<info>' . __('The provided rule IDs: %1', '`' . implode(',', $ruleIDs) . '`') . '</info>'
+                );
+                $this->productLabelAction->execute(
+                    ['rule_apply_type' => ApplyByOptions::MANUALLY, 'rule_id' => $ruleIDs]
+                );
             } else {
                 $this->productLabelAction->execute(['rule_apply_type' => ApplyByOptions::MANUALLY]);
             }
@@ -101,7 +105,7 @@ class ProductLabel extends Command
     }
 
     /**
-     * {@inheritdoc}
+     * @inheritdoc
      */
     protected function configure()
     {

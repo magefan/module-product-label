@@ -19,18 +19,21 @@ class Image
     protected $config;
 
     /**
+     * Constructor
+     *
      * @param Config $config
      */
     public function __construct(
         Config $config
-    )
-    {
+    ) {
         $this->config = $config;
     }
 
     /**
-     * @param $subject
-     * @param $result
+     * After to html
+     *
+     * @param \Magento\Catalog\Block\Product\Image $subject
+     * @param string $result
      * @return mixed|string
      */
     public function afterToHtml($subject, $result)
@@ -42,6 +45,13 @@ class Image
         return $result;
     }
 
+    /**
+     * Add mf label container to image wrapper tag
+     *
+     * @param string $html
+     * @param int $productId
+     * @return string
+     */
     private function addMfLabelContainerToImageWrapperTag(string $html, int $productId): string
     {
         $wrapperClass = ltrim($this->config->getProductListContainerSelector(), '.');

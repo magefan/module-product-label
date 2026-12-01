@@ -9,15 +9,12 @@ namespace Magefan\ProductLabel\Controller\Adminhtml\Rule;
 
 use Magento\Framework\Controller\Result\Json;
 
-/**
- * Class InlineEdit
- */
 class InlineEdit extends \Magento\Backend\App\Action
 {
     /**
      * Authorization level of a basic admin session
      */
-    const ADMIN_RESOURCE = 'Magefan_ProductLabel::rule';
+    public const ADMIN_RESOURCE = 'Magefan_ProductLabel::rule';
 
     /**
      * @var \Magento\Framework\Controller\Result\JsonFactory
@@ -26,6 +23,7 @@ class InlineEdit extends \Magento\Backend\App\Action
 
     /**
      * InlineEdit constructor.
+     *
      * @param \Magento\Backend\App\Action\Context $context
      * @param \Magento\Framework\Controller\Result\JsonFactory $jsonFactory
      */
@@ -38,6 +36,8 @@ class InlineEdit extends \Magento\Backend\App\Action
     }
 
     /**
+     * Execute action
+     *
      * @return Json
      */
     public function execute(): Json
@@ -57,7 +57,7 @@ class InlineEdit extends \Magento\Backend\App\Action
                     /** @var \Magento\Cms\Model\Block $block */
                     $model = $this->_objectManager->create(\Magefan\ProductLabel\Model\Rule::class)->load($modelid);
                     try {
-                        $model->setData(array_merge($model->getData(), $ruleItems[$modelid]));
+                        $model->setData(array_replace($model->getData(), $ruleItems[$modelid]));
                         $model->save();
                     } catch (\Exception $e) {
                         $messages[] = "[Rule ID: {$modelid}]  {$e->getMessage()}";
