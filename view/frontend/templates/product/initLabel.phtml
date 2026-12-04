@@ -30,7 +30,9 @@
             }
 
             if (mfLabelContainer.length) {
-                mfLabelContainer.prependTo('" . $escaper->escapeHtml($block->getConfig()->getProductPageContainerSelector()) . "')
+                mfLabelContainer.prependTo(
+                    '" . $escaper->escapeHtml($block->getConfig()->getProductPageContainerSelector()) . "'
+                )
             }
         });
     });

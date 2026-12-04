@@ -19,6 +19,8 @@ class Data
     protected $config;
 
     /**
+     * Constructor
+     *
      * @param Config $config
      */
     public function __construct(
@@ -28,15 +30,17 @@ class Data
     }
 
     /**
-     * @param $subject
-     * @param $result
-     * @param $product
+     * After get product image html
+     *
+     * @param \Codazon\ThemeLayoutPro\Helper\Data $subject
+     * @param string $result
+     * @param \Magento\Catalog\Model\Product $product
      * @return mixed|string
      */
     public function afterGetProductImageHtml($subject, $result, $product)
     {
         return ($result && $this->config->isEnabled())
-        	? $result . Html::COMMENT_PREFIX . $product->getId() . Html::COMMENT_SUFFIX
-        	: $result;
+            ? $result . Html::COMMENT_PREFIX . $product->getId() . Html::COMMENT_SUFFIX
+            : $result;
     }
 }

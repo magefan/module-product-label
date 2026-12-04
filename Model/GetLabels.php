@@ -49,6 +49,7 @@ class GetLabels implements GetLabelsInterface
 
     /**
      * GetLabels constructor.
+     *
      * @param \Magefan\ProductLabel\Model\Config $config
      * @param StoreManagerInterface $storeManager
      * @param \Magefan\ProductLabel\Model\GetProductIdsToRuleIdsMap $getProductIdsToRuleIdsMap
@@ -73,6 +74,8 @@ class GetLabels implements GetLabelsInterface
     }
 
     /**
+     * Execute action
+     *
      * @param array $productIds
      * @param array $productIdsForProductPage
      * @return array
@@ -118,7 +121,8 @@ class GetLabels implements GetLabelsInterface
                         ->toHtml();
 
                     if ($htmlToReplace) {
-                        // position name is passed with its labels, so the parser does not look for it in the label html,
+                        // position name is passed with its labels,
+                        // so the parser does not look for it in the label html,
                         // and in a comment, so it is not shown where the html is used as is (GraphQL)
                         // product may have no labels in regular positions
                         $replaceMap[$productId] = ($replaceMap[$productId] ?? '')
@@ -137,8 +141,10 @@ class GetLabels implements GetLabelsInterface
     }
 
     /**
-     * @param $rules
-     * @param $productRuleIds
+     * Get available product labels
+     *
+     * @param \Magefan\ProductLabel\Model\Rule[]|\Magefan\ProductLabel\Model\ResourceModel\Rule\Collection $rules
+     * @param array $productRuleIds
      * @param bool $forProductPage
      * @return array
      */
@@ -163,7 +169,9 @@ class GetLabels implements GetLabelsInterface
 
                 if (!isset($discardRulePerPosition[$position])) {
                     if ($position == 'custom') {
-                        $customPosition = $forProductPage ? $rule->getData('pp_custom_position') : $rule->getData('custom_position');
+                        $customPosition = $forProductPage
+                            ? $rule->getData('pp_custom_position')
+                            : $rule->getData('custom_position');
                         $productLabels[$position][$customPosition][] = $rule->getLabelData($forProductPage);
                     } else {
                         $productLabels[$position][] = $rule->getLabelData($forProductPage);

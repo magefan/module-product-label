@@ -31,6 +31,17 @@ class RuleDataProvider extends AbstractDataProvider
      */
     protected $request;
 
+    /**
+     * Constructor
+     *
+     * @param mixed $name
+     * @param mixed $primaryFieldName
+     * @param mixed $requestFieldName
+     * @param RuleCollectionInterface $ruleCollection
+     * @param RequestInterface $request
+     * @param array $meta
+     * @param array $data
+     */
     public function __construct(
         $name,
         $primaryFieldName,
@@ -46,6 +57,8 @@ class RuleDataProvider extends AbstractDataProvider
     }
 
     /**
+     * Get data
+     *
      * @return array
      */
     public function getData()

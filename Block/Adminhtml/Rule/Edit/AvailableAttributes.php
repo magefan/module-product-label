@@ -13,11 +13,13 @@ use Magento\Eav\Api\AttributeRepositoryInterface;
 
 class AvailableAttributes extends \Magento\Backend\Block\Template
 {
-
+    /**
+     * @var string
+     */
     protected $_template = 'Magefan_ProductLabel::form/available_attributes_list.phtml';
 
     /**
-     * @var
+     * @var Context
      */
     protected $context;
 
@@ -31,6 +33,14 @@ class AvailableAttributes extends \Magento\Backend\Block\Template
      */
     private $attributeRepository;
 
+    /**
+     * Constructor
+     *
+     * @param Context $context
+     * @param SearchCriteriaBuilder $searchCriteriaBuilder
+     * @param AttributeRepositoryInterface $attributeRepository
+     * @param array $data
+     */
     public function __construct(
         Context $context,
         SearchCriteriaBuilder $searchCriteriaBuilder,
@@ -44,6 +54,8 @@ class AvailableAttributes extends \Magento\Backend\Block\Template
     }
 
     /**
+     * Get product attributes list
+     *
      * @return array
      */
     public function getProductAttributesList(): array

@@ -22,6 +22,7 @@ class CheckEnableInfo extends \Magento\Backend\Block\Template
 
     /**
      * CheckEnableInfo constructor.
+     *
      * @param \Magento\Backend\Block\Template\Context $context
      * @param \Magefan\ProductLabel\Model\Config $config
      * @param array $data
@@ -36,6 +37,8 @@ class CheckEnableInfo extends \Magento\Backend\Block\Template
     }
 
     /**
+     * Is enabled
+     *
      * @return bool
      */
     public function isEnabled(): bool

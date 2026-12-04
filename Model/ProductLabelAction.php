@@ -21,9 +21,6 @@ use Magefan\ProductLabel\Model\Config\Source\ApplyByOptions;
 use Magefan\ProductLabel\Model\Config\Source\RuleValidationScope;
 use Magento\Store\Model\StoreManagerInterface;
 
-/**
- * Class ProductLabelAction
- */
 class ProductLabelAction
 {
     /**
@@ -42,7 +39,7 @@ class ProductLabelAction
     protected $productCollectionFactory;
 
     /**
-     * @var
+     * @var array
      */
     protected $productIds;
 
@@ -96,9 +93,14 @@ class ProductLabelAction
      */
     private $validationFilter = null;
 
+    /**
+     * @var int[]|null
+     */
     private $allStoreIds = null;
 
     /**
+     * Constructor
+     *
      * @param RuleCollectionFactory $ruleCollectionFactory
      * @param ProductCollectionFactory $productCollectionFactory
      * @param CatalogRuleFactory $catalogRuleFactory
@@ -110,7 +112,7 @@ class ProductLabelAction
      * @param ModuleManager $moduleManager
      * @param Config $config
      * @param StoreManagerInterface $storeManager
-     * @param $validationFilter
+     * @param \Magefan\DynamicProductAttributes\Api\AddCustomValidationFiltersInterface|null $validationFilter
      */
     public function __construct(
         RuleCollectionFactory $ruleCollectionFactory,
@@ -140,12 +142,14 @@ class ProductLabelAction
         $this->moduleManager = $moduleManager;
 
         if ($this->moduleManager->isEnabled('Magefan_DynamicProductAttributes')) {
-            $this->validationFilter =
-                \Magento\Framework\App\ObjectManager::getInstance()->get('Magefan\DynamicProductAttributes\Api\AddCustomValidationFiltersInterface');
+            $this->validationFilter = \Magento\Framework\App\ObjectManager::getInstance()
+                ->get(\Magefan\DynamicProductAttributes\Api\AddCustomValidationFiltersInterface::class);
         }
     }
 
     /**
+     * Execute action
+     *
      * @param array $params
      */
     public function execute(array $params = [])
@@ -267,7 +271,9 @@ class ProductLabelAction
     }
 
     /**
-     * @param $rule
+     * Get list product ids
+     *
+     * @param \Magento\CatalogRule\Model\Rule $rule
      * @param array $params
      * @return array
      */
@@ -328,7 +334,9 @@ class ProductLabelAction
     }
 
     /**
-     * @param $rule
+     * Can apply rule
+     *
+     * @param \Magento\CatalogRule\Model\Rule $rule
      * @param array $params
      * @return bool
      */
@@ -344,7 +352,7 @@ class ProductLabelAction
             return true;
         }
 
-        if (!in_array($params['rule_apply_type'], $applyBy))  {
+        if (!in_array($params['rule_apply_type'], $applyBy)) {
             return false;
         }
 
@@ -358,7 +366,7 @@ class ProductLabelAction
      * With "Display on parent": update the saved product and its parents. A parent gets the label
      * if it or any of its children matches the rule, so validate all children of these products too.
      *
-     * @param $rule
+     * @param \Magento\CatalogRule\Model\Rule $rule
      * @param int $productId saved product id
      * @return array [int[] $productIdsToUpdate, int[] $productIdsToValidate]
      */
@@ -387,16 +395,21 @@ class ProductLabelAction
     }
 
     /**
+     * Is rule wil be applied for specific product
+     *
      * @param array $params
      * @return bool
      */
     protected function isRuleWilBeAppliedForSpecificProduct(array $params): bool
     {
-        return $params && isset($params['rule_apply_type']) && ($params['rule_apply_type'] == ApplyByOptions::ON_PRODUCT_SAVE);
+        return $params && isset($params['rule_apply_type'])
+            && ($params['rule_apply_type'] == ApplyByOptions::ON_PRODUCT_SAVE);
     }
 
     /**
-     * @param $rule
+     * Get store ids to validate
+     *
+     * @param \Magento\CatalogRule\Model\Rule $rule
      * @return array|int[]
      * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
@@ -422,9 +435,10 @@ class ProductLabelAction
         return $storeIds;
     }
 
-
     /**
-     * @param $rule
+     * Get default store ids per website
+     *
+     * @param \Magento\CatalogRule\Model\Rule $rule
      * @return array
      * @throws \Magento\Framework\Exception\NoSuchEntityException
      */
@@ -457,6 +471,8 @@ class ProductLabelAction
     }
 
     /**
+     * Get all store ids
+     *
      * @return array
      */
     private function getAllStoreIds()

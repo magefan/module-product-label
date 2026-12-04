@@ -14,9 +14,6 @@ use Magento\Ui\Component\MassAction\Filter;
 use Magefan\ProductLabel\Api\RuleCollectionInterfaceFactory as CollectionFactory;
 use Magefan\ProductLabel\Controller\Adminhtml\Rule;
 
-/**
- * Class MassStatus
- */
 class MassStatus extends Rule
 {
     /**
@@ -26,7 +23,12 @@ class MassStatus extends Rule
      */
     protected $filter;
 
-    protected $_modelClass = 'Magefan\ProductLabel\Model\Rule';
+    /**
+     * Model class name
+     *
+     * @var string
+     */
+    protected $_modelClass = \Magefan\ProductLabel\Model\Rule::class;
 
     /**
      * @var CollectionFactory
@@ -35,8 +37,8 @@ class MassStatus extends Rule
 
     /**
      * MassStatus constructor.
-     * @param $context
-     * @param DataPersistorInterface $dataPersistor
+     *
+     * @param Context $context
      * @param DataPersistorInterface $dataPersistor
      * @param Filter $filter
      * @param CollectionFactory $collectionFactory
@@ -54,6 +56,7 @@ class MassStatus extends Rule
 
     /**
      * Action execute
+     *
      * @return \Magento\Framework\Controller\ResultInterface
      */
     public function execute()

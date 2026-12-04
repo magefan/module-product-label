@@ -16,6 +16,8 @@ use Magento\Framework\AuthorizationInterface;
 class SaveAndApplyButton extends GenericButton implements ButtonProviderInterface
 {
     /**
+     * Get button data
+     *
      * @return array
      */
     public function getButtonData()

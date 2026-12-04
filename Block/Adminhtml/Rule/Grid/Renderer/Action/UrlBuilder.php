@@ -8,9 +8,6 @@ declare(strict_types=1);
 
 namespace Magefan\ProductLabel\Block\Adminhtml\Rule\Grid\Renderer\Action;
 
-/**
- * Class UrlBuilder
- */
 class UrlBuilder
 {
     /**
@@ -19,6 +16,8 @@ class UrlBuilder
     protected $frontendUrlBuilder;
 
     /**
+     * Constructor
+     *
      * @param \Magento\Framework\UrlInterface $frontendUrlBuilder
      */
     public function __construct(

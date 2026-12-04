@@ -35,12 +35,13 @@
                 return;
             }
 
-            const url = BASE_URL + 'mfpl/label/get?product_ids=' + maintProductID + '&get_children=1&product_page=' + forProductPage;
+            const url = BASE_URL + 'mfpl/label/get?product_ids=' + maintProductID
+                + '&get_children=1&product_page=' + forProductPage;
 
             MagefanJs.ajax({'url':url, 'type': 'GET',
                 success:  function(response) {
                     const latest = self.pendingRequests[maintProductID];
-                    delete self.pendingRequests[maintProductID];
+                    Reflect.deleteProperty(self.pendingRequests, maintProductID);
 
                     response = JSON.parse(response);
                     window.mfLabelProcessed[maintProductID] = response.labels;
@@ -48,7 +49,7 @@
                 },
                 error: function () {
                     /* keep the current label, the next selection sends a new request */
-                    delete self.pendingRequests[maintProductID];
+                    Reflect.deleteProperty(self.pendingRequests, maintProductID);
                 }
             });
         },
@@ -88,7 +89,8 @@
     });
 
     window.addEventListener('listing-configurable-selection-changed', function (e) {
-        let labelEl = document.querySelector('input[name=\"product\"][value=\"'+ e.detail.productId +'\"]')?.closest('form')?.querySelector('.mf-label-container'),
+        let labelEl = document.querySelector('input[name=\"product\"][value=\"'+ e.detail.productId +'\"]')
+                ?.closest('form')?.querySelector('.mf-label-container'),
             forProductPage = 0;
 
         if (labelEl) {

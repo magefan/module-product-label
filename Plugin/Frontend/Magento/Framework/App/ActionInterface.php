@@ -36,6 +36,7 @@ class ActionInterface
 
     /**
      * ActionInterface constructor.
+     *
      * @param Html $htmlParser
      * @param Config $config
      * @param RequestInterface $request
@@ -54,8 +55,10 @@ class ActionInterface
     }
 
     /**
-     * @param $subject
-     * @param $result
+     * After execute
+     *
+     * @param \Magento\Framework\App\ActionInterface $subject
+     * @param mixed $result
      * @return mixed
      */
     public function afterExecute($subject, $result)
@@ -103,16 +106,21 @@ class ActionInterface
     }
 
     /**
+     * Looks like json
+     *
      * @param string $body
      * @return bool
      */
     private function looksLikeJson(string $body): bool
     {
         $trim = ltrim($body);
-        return (strlen($trim) > 0 && ($trim[0] === '{' || $trim[0] === '[')) && (false !== strpos($body, '"products"') || false !== strpos($body, 'products'));
+        return (strlen($trim) > 0 && ($trim[0] === '{' || $trim[0] === '['))
+            && (false !== strpos($body, '"products"') || false !== strpos($body, 'products'));
     }
     
     /**
+     * Contains markers
+     *
      * @param string|null $html
      * @return bool
      */

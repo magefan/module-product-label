@@ -5,21 +5,37 @@
  */
 
 /**
+ * @var $block \Magento\Framework\View\Element\Template
  * @var $mfSecureRenderer \Magefan\Community\Api\SecureHtmlRendererInterface
  */
-?>
 
-<?php
-$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-$getModuleVersion = $objectManager->get(\Magefan\Community\Api\GetModuleVersionInterface::class);
+use Magefan\ProductLabel\ViewModel\VersionsManager;
 
-$currentPlan = 'Basic';
+/** @var VersionsManager $versionsManager */
+$versionsManager = $block->getData('versions_manager');
+$currentPlan = $versionsManager->getCurrentPlan();
 
-if ($getModuleVersion->execute('Magefan_ProductLabelExtra')) {
-   return;
-} elseif ($getModuleVersion->execute('Magefan_ProductLabelPlus')) {
-    $currentPlan = 'Plus';
+if ($currentPlan === VersionsManager::PLAN_EXTRA) {
+    return;
 }
+
+$plusSelectors = '';
+if ($currentPlan !== VersionsManager::PLAN_PLUS) {
+    $plusSelectors = "
+            'Plus': [
+                '.show-attr-list',
+                '[data-index=\"product_list\"] [data-mf-type=\"2\"]',
+                '[data-index=\"product_page\"] [data-mf-type=\"2\"]',
+                '[name=\"use_the_same_label_for_product_page\"]',
+                '[data-index=\"preview_button\"]',
+                '[data-index=\"hide_preview_button\"]',
+                '[data-index=\"position\"]',
+                '[data-index=\"pp_position\"]'
+            ]";
+}
+
+$pricingUrl = 'https://magefan.com/magento-2-product-labels/pricing'
+    . '?utm_source=admin&utm_medium=config&utm_campaign=upgrade-popup';
 ?>
 
 
@@ -35,23 +51,8 @@ if ($getModuleVersion->execute('Magefan_ProductLabelExtra')) {
                 '[data-index=\"active_from\"] button',
                 '[data-index=\"active_to\"] button',
                 '[name=\"apply_by\"]'
-            ],";
-
-            if ($currentPlan != 'Plus') {
-                $script .= "
-                'Plus': [
-                    '.show-attr-list',
-                    '[data-index=\"product_list\"] [data-mf-type=\"2\"]',
-                    '[data-index=\"product_page\"] [data-mf-type=\"2\"]',
-                    '[name=\"use_the_same_label_for_product_page\"]',
-                    '[data-index=\"preview_button\"]',
-                    '[data-index=\"hide_preview_button\"]',
-                    '[data-index=\"position\"]',
-                    '[data-index=\"pp_position\"]'
-                ]";
-            }
-
-        $script .= "
+            ],"
+            . $plusSelectors . "
         },
 
         initListener: function () {
@@ -73,7 +74,8 @@ if ($getModuleVersion->execute('Magefan_ProductLabelExtra')) {
                                 });
 
                                 // Remove the selector from _selector
-                                versionsManager._selector[plan] = versionsManager._selector[plan].filter(item => item !== selector);
+                                versionsManager._selector[plan] = versionsManager._selector[plan]
+                                    .filter(item => item !== selector);
                             }
                         });
                     }
@@ -128,7 +130,7 @@ if ($getModuleVersion->execute('Magefan_ProductLabelExtra')) {
                     text: 'Upgrade Plan Now',
                     class: 'action primary accept',
                     click: function () {
-                        window.open('https://magefan.com/magento-2-product-labels/pricing?utm_source=admin&utm_medium=config&utm_campaign=upgrade-popup');
+                        window.open('" . $pricingUrl . "');
                     }
                 }];
 

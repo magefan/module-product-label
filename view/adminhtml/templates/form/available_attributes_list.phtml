@@ -16,16 +16,23 @@
         <button class="action-close _close" onclick="closeNav()"></button>
     </div>
 
-    <div style="padding: 10px; font-weight: 600; text-align: center; font-size: 18px;"><?= $escaper->escapeHtml(__('List Of Available Attributes')) ?></div>
+    <div style="padding: 10px; font-weight: 600; text-align: center; font-size: 18px;">
+        <?= $escaper->escapeHtml(__('List Of Available Attributes')) ?>
+    </div>
 
-    <input type="text" id="attribute-input" onkeyup="filterItems()" placeholder="<?= $escaper->escapeHtml(__('Search for attributes...')) ?>">
+    <input type="text" id="attribute-input" onkeyup="filterItems()"
+           placeholder="<?= $escaper->escapeHtmlAttr(__('Search for attributes...')) ?>">
 
     <div id="attributes-list">
         <div class="product-attributes">
-            <div style="padding: 10px 0px; font-weight: 600;"><?= $escaper->escapeHtml(__('Product Attributes')) ?></div>
+            <div style="padding: 10px 0px; font-weight: 600;">
+                <?= $escaper->escapeHtml(__('Product Attributes')) ?>
+            </div>
             <ul>
                 <?php foreach ($block->getProductAttributesList() as $attributeCode => $attributeLabel) {?>
-                    <li title="<?= $escaper->escapeHtml($attributeLabel) ?>">{<?= $escaper->escapeHtml($attributeCode) ?>}</li>
+                    <li title="<?= $escaper->escapeHtmlAttr($attributeLabel) ?>">
+                        {<?= $escaper->escapeHtml($attributeCode) ?>}
+                    </li>
                 <?php } ?>
             </ul>
         </div>
@@ -33,7 +40,9 @@
 </div>
 
 <div style="position: fixed; right: 0; top: 50%; z-index: 900;">
-    <button class="openbtn show-attr-list" onclick="openNav()">☰ <?=$escaper->escapeHtml(__('Attributes List')) ?></button>
+    <button class="openbtn show-attr-list" onclick="openNav()">
+        ☰ <?= $escaper->escapeHtml(__('Attributes List')) ?>
+    </button>
 </div>
 
 <?php $script = "

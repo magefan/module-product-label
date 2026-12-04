@@ -31,6 +31,7 @@ class ResultInterface
 
     /**
      * ResultInterface constructor.
+     *
      * @param Html $htmlParser
      * @param Config $config
      * @param \Magento\Framework\App\RequestInterface $request
@@ -43,10 +44,11 @@ class ResultInterface
         $this->htmlParser = $htmlParser;
         $this->config = $config;
         $this->request = $request;
-
     }
 
     /**
+     * After render result
+     *
      * @param Subject $subject
      * @param Subject $result
      * @param ResponseInterface $response

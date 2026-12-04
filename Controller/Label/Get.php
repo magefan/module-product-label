@@ -34,6 +34,7 @@ class Get extends \Magento\Framework\App\Action\Action
 
     /**
      * Get constructor.
+     *
      * @param Context $context
      * @param JsonFactory $jsonResultFactory
      * @param GetLabels $getLabels
@@ -51,6 +52,11 @@ class Get extends \Magento\Framework\App\Action\Action
         $this->productRepository = $productRepository;
     }
 
+    /**
+     * Execute action
+     *
+     * @return mixed
+     */
     public function execute()
     {
         $result = $this->jsonResultFactory->create();
@@ -72,12 +78,14 @@ class Get extends \Magento\Framework\App\Action\Action
             'labels' => $replaceMap
         ]);
 
-        $result->setHeader('X-Magento-Tags',  implode(',', $this->getCacheTags()));
+        $result->setHeader('X-Magento-Tags', implode(',', $this->getCacheTags()));
 
         return $result;
     }
 
     /**
+     * Get cache tags
+     *
      * @return array
      */
     private function getCacheTags(): array
@@ -105,6 +113,8 @@ class Get extends \Magento\Framework\App\Action\Action
     }
 
     /**
+     * Get product ids
+     *
      * @return array
      */
     private function getProductIds(): array
@@ -113,6 +123,8 @@ class Get extends \Magento\Framework\App\Action\Action
     }
 
     /**
+     * Get product ids for product page
+     *
      * @return array
      */
     private function getProductIdsForProductPage(): array
@@ -121,6 +133,8 @@ class Get extends \Magento\Framework\App\Action\Action
     }
 
     /**
+     * Get child product ids
+     *
      * @param int $parentProductId
      * @return array
      */

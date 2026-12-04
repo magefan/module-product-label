@@ -10,6 +10,8 @@ namespace Magefan\ProductLabel\Api;
 interface LabelProcessorInterface
 {
     /**
+     * Execute action
+     *
      * @param array $replaceMap
      * @param array $productIds
      * @return array

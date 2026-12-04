@@ -17,11 +17,14 @@
                 <?php foreach ($labels as $label) { ?>
                     <div class="mf-label-wrapper">
                         <?php if (isset($label['text_or_html'])) { ?>
-                            <span class="mf-label-text_or_html"><?= $escaper->escapeHtml($label['text_or_html']) ?></span>
+                            <?php $labelText = $escaper->escapeHtml($label['text_or_html']); ?>
+                            <span class="mf-label-text_or_html"><?= /* @noEscape */ $labelText ?></span>
                         <?php } ?>
 
                         <?php if (isset($label['image_url'])) { ?>
-                            <img src="<?= $escaper->escapeHtml($label['image_url']) ?>" alt="<?= $escaper->escapeHtml($label['image_alt']) ?>" title="<?= $escaper->escapeHtml($label['image_alt']) ?>" />
+                            <img src="<?= $escaper->escapeUrl($label['image_url']) ?>"
+                                 alt="<?= $escaper->escapeHtmlAttr($label['image_alt']) ?>"
+                                 title="<?= $escaper->escapeHtmlAttr($label['image_alt']) ?>" />
                         <?php } ?>
                     </div>
                 <?php } ?>

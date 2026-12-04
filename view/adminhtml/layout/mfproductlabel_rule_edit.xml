@@ -17,7 +17,11 @@
         <referenceContainer name="after.body.start">
             <block name="mf_js_css" template="Magefan_ProductLabel::form/css.phtml"/>
             <block name="mf_label_helper" template="Magefan_ProductLabel::form/labelHelper.phtml"/>
-            <block name="mf_versions" template="Magefan_ProductLabel::form/versionsManager.phtml"/>
+            <block name="mf_versions" template="Magefan_ProductLabel::form/versionsManager.phtml">
+                <arguments>
+                    <argument name="versions_manager" xsi:type="object">Magefan\ProductLabel\ViewModel\VersionsManager</argument>
+                </arguments>
+            </block>
         </referenceContainer>
 
         <referenceContainer name="content">

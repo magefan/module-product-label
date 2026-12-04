@@ -34,6 +34,8 @@ class CacheManager
     private $connection;
 
     /**
+     * Constructor
+     *
      * @param ProductCollectionFactory $productCollectionFactory
      * @param ResourceConnection $resourceConnection
      * @param EventManagerInterface $eventManager
@@ -50,6 +52,8 @@ class CacheManager
     }
 
     /**
+     * Clean cache by label rule id
+     *
      * @param int $labelRuleId
      * @return void
      */
@@ -67,6 +71,8 @@ class CacheManager
     }
 
     /**
+     * Clean cache by product ids
+     *
      * @param array $productIds
      * @return void
      */
@@ -76,6 +82,8 @@ class CacheManager
     }
 
     /**
+     * Clean cache
+     *
      * @param array $productIds
      * @return void
      */

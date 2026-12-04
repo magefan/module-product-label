@@ -67,6 +67,11 @@ abstract class InfoPlan extends \Magefan\Community\Block\Adminhtml\System\Config
 
         $script = '
                 require(["jquery", "Magento_Ui/js/modal/alert", "domReady!"], function($, alert){
+                    /**
+                     * Show alert
+                     *
+                     * @return mixed
+                     */
                     function showAlert() {
                         alert({
                             title: "Upgrade to use this option.",

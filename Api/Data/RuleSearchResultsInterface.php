@@ -15,12 +15,14 @@ interface RuleSearchResultsInterface extends \Magento\Framework\Api\SearchResult
 
     /**
      * Get Rule list.
+     *
      * @return \Magefan\ProductLabel\Api\Data\RuleInterface[]
      */
     public function getItems();
 
     /**
      * Set id list.
+     *
      * @param \Magefan\ProductLabel\Api\Data\RuleInterface[] $items
      * @return $this
      */

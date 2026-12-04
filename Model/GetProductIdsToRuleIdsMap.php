@@ -23,16 +23,23 @@ class GetProductIdsToRuleIdsMap
     protected $connection;
 
     /**
+     * Constructor
+     *
      * @param ResourceConnection $resourceConnection
      */
     public function __construct(
         ResourceConnection $resourceConnection
-    )
-    {
+    ) {
         $this->resourceConnection = $resourceConnection;
         $this->connection = $resourceConnection->getConnection();
     }
 
+    /**
+     * Execute action
+     *
+     * @param array $productIds
+     * @return array
+     */
     public function execute(array $productIds): array
     {
         $ruleIds = [];

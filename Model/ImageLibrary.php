@@ -66,6 +66,8 @@ class ImageLibrary
     private $ioFile;
 
     /**
+     * Constructor
+     *
      * @param Filesystem $filesystem
      * @param FileDriver $fileDriver
      * @param ModuleDirReader $moduleDirReader

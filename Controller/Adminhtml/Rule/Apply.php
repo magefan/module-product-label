@@ -10,15 +10,12 @@ namespace Magefan\ProductLabel\Controller\Adminhtml\Rule;
 use Magento\Framework\Controller\ResultFactory;
 use Magefan\ProductLabel\Model\Config\Source\ApplyByOptions;
 
-/**
- * Class Apply
- */
 class Apply extends \Magento\Backend\App\Action
 {
     /**
      * Authorization level of a basic admin session
      */
-    const ADMIN_RESOURCE = 'Magefan_ProductLabel::rule';
+    public const ADMIN_RESOURCE = 'Magefan_ProductLabel::rule';
 
     /**
      * @var \Magefan\ProductLabel\Model\ProductLabelAction
@@ -26,7 +23,7 @@ class Apply extends \Magento\Backend\App\Action
     protected $productLabelAction;
 
     /**
-     * @var
+     * @var \Psr\Log\LoggerInterface
      */
     protected $logger;
 
@@ -42,9 +39,11 @@ class Apply extends \Magento\Backend\App\Action
 
     /**
      * Apply constructor.
+     *
      * @param \Magento\Backend\App\Action\Context $context
      * @param \Magefan\ProductLabel\Model\ProductLabelAction $productLabelAction
      * @param \Magefan\ProductLabel\Api\RuleCollectionInterfaceFactory $ruleCollectionFactory
+     * @param \Magefan\ProductLabel\Model\Config $config
      */
     public function __construct(
         \Magento\Backend\App\Action\Context $context,
@@ -58,6 +57,11 @@ class Apply extends \Magento\Backend\App\Action
         parent::__construct($context);
     }
 
+    /**
+     * Execute action
+     *
+     * @return mixed
+     */
     public function execute()
     {
         $resultRedirect = $this->resultFactory->create(ResultFactory::TYPE_REDIRECT);

@@ -9,13 +9,11 @@ namespace Magefan\ProductLabel\Controller\Adminhtml\Rule;
 
 use Magefan\ProductLabel\Controller\Adminhtml\Rule;
 
-/**
- * Class Save
- */
 class Save extends Rule
 {
     /**
      * After action
+     *
      * @return void
      */
     protected function _afterAction()
@@ -27,6 +25,7 @@ class Save extends Rule
 
     /**
      * Before model save
+     *
      * @param  \Magefan\ProductLabel\Model\Rule $model
      * @param  \Magento\Framework\App\Request\Http $request
      * @return void
@@ -38,7 +37,9 @@ class Save extends Rule
     }
 
     /**
-     * @param $model
+     * Prepare conditions
+     *
+     * @param \Magefan\ProductLabel\Model\Rule $model
      * @return void
      * @throws \Magento\Framework\Exception\LocalizedException
      */
@@ -50,11 +51,19 @@ class Save extends Rule
             $rule->loadPost(['conditions' => $model->getRule('conditions')]);
             $rule->beforeSave();
 
-            if (!$this->getRequest()->getParam('auto_apply') && $rule->getConditionsSerialized() != $model->getConditionsSerialized()) {
-                $applyRulesLink = $this->getUrl('*/*/apply', [$this->_idKey => $this->getRequest()->getParam($this->_idKey)]);
+            if (!$this->getRequest()->getParam('auto_apply')
+                && $rule->getConditionsSerialized() != $model->getConditionsSerialized()
+            ) {
+                $applyRulesLink = $this->getUrl(
+                    '*/*/apply',
+                    [$this->_idKey => $this->getRequest()->getParam($this->_idKey)]
+                );
 
                 $this->messageManager->addNotice(
-                    __('You have modified product conditions, to apply new conditions <a href="%1" >click here</a>', $applyRulesLink)
+                    __(
+                        'You have modified product conditions, to apply new conditions <a href="%1" >click here</a>',
+                        $applyRulesLink
+                    )
                 );
             }
 
@@ -66,7 +75,9 @@ class Save extends Rule
     }
 
     /**
-     * @param $model
+     * Prepare image
+     *
+     * @param \Magefan\ProductLabel\Model\Rule $model
      * @return void
      */
     protected function prepareImage(&$model): void
@@ -90,7 +101,10 @@ class Save extends Rule
 
                         $model->setData($key, $image);
                     } else {
-                        if (isset($data[$key][0]['url']) && (false !== strpos($data[$key][0]['url'], '/media/') || false !== strpos($data[$key][0]['url'], '/.renditions/'))) {
+                        if (isset($data[$key][0]['url'])
+                            && (false !== strpos($data[$key][0]['url'], '/media/')
+                                || false !== strpos($data[$key][0]['url'], '/.renditions/'))
+                        ) {
                             $url = $data[$key][0]['url'];
 
                             /**
@@ -102,7 +116,7 @@ class Save extends Rule
                             $keyString = strpos($url, '/.renditions/') !== false ? '/.renditions/' : '/media/';
                             $position = strpos($url, $keyString);
 
-                            $model->setData($key, substr($url,  $position + strlen($keyString)));
+                            $model->setData($key, substr($url, $position + strlen($keyString)));
 
                         } elseif (isset($data[$key][0]['name'])) {
                             $model->setData($key, $data[$key][0]['name']);

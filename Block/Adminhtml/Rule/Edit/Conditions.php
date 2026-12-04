@@ -6,13 +6,10 @@
 
 namespace Magefan\ProductLabel\Block\Adminhtml\Rule\Edit;
 
-/**
- * Class Conditions
- */
 class Conditions extends \Magento\Backend\Block\Widget\Form\Generic implements
     \Magento\Ui\Component\Layout\Tabs\TabInterface
 {
-    const TEXT_JS_FORM_OBJECT = 'mfproductlabel_rule_formrule_conditions_fieldset_';
+    public const TEXT_JS_FORM_OBJECT = 'mfproductlabel_rule_formrule_conditions_fieldset_';
     /**
      * Core registry
      *
@@ -37,6 +34,7 @@ class Conditions extends \Magento\Backend\Block\Widget\Form\Generic implements
 
     /**
      * Conditions constructor.
+     *
      * @param \Magento\Backend\Block\Template\Context $context
      * @param \Magento\Framework\Registry $registry
      * @param \Magento\Framework\Data\FormFactory $formFactory
@@ -62,7 +60,7 @@ class Conditions extends \Magento\Backend\Block\Widget\Form\Generic implements
     }
 
     /**
-     * {@inheritdoc}
+     * @inheritdoc
      * @codeCoverageIgnore
      */
     public function getTabClass()
@@ -71,7 +69,7 @@ class Conditions extends \Magento\Backend\Block\Widget\Form\Generic implements
     }
 
     /**
-     * {@inheritdoc}
+     * @inheritdoc
      */
     public function getTabUrl()
     {
@@ -79,7 +77,7 @@ class Conditions extends \Magento\Backend\Block\Widget\Form\Generic implements
     }
 
     /**
-     * {@inheritdoc}
+     * @inheritdoc
      */
     public function isAjaxLoaded()
     {
@@ -87,7 +85,7 @@ class Conditions extends \Magento\Backend\Block\Widget\Form\Generic implements
     }
 
     /**
-     * {@inheritdoc}
+     * @inheritdoc
      */
     public function getTabLabel()
     {
@@ -95,7 +93,7 @@ class Conditions extends \Magento\Backend\Block\Widget\Form\Generic implements
     }
 
     /**
-     * {@inheritdoc}
+     * @inheritdoc
      */
     public function getTabTitle()
     {
@@ -103,7 +101,7 @@ class Conditions extends \Magento\Backend\Block\Widget\Form\Generic implements
     }
 
     /**
-     * {@inheritdoc}
+     * @inheritdoc
      */
     public function canShowTab()
     {
@@ -111,7 +109,7 @@ class Conditions extends \Magento\Backend\Block\Widget\Form\Generic implements
     }
 
     /**
-     * {@inheritdoc}
+     * @inheritdoc
      */
     public function isHidden()
     {
@@ -132,14 +130,19 @@ class Conditions extends \Magento\Backend\Block\Widget\Form\Generic implements
     }
 
     /**
-     * @param $model
+     * Add tab to form
+     *
+     * @param \Magefan\ProductLabel\Model\Rule $model
      * @param string $fieldsetId
      * @param string $formName
      * @return \Magento\Framework\Data\Form
      * @throws \Magento\Framework\Exception\LocalizedException
      */
-    protected function addTabToForm($model, $fieldsetId = 'conditions_serialized_fieldset', $formName = 'mfproductlabel_rule_form')
-    {
+    protected function addTabToForm(
+        $model,
+        $fieldsetId = 'conditions_serialized_fieldset',
+        $formName = 'mfproductlabel_rule_form'
+    ) {
         if (!$this->getRequest()->getParam('js_form_object')) {
             $this->getRequest()->setParam('js_form_object', $formName);
         }
@@ -208,7 +211,6 @@ class Conditions extends \Magento\Backend\Block\Widget\Form\Generic implements
     private function setConditionFormName(\Magento\Rule\Model\Condition\AbstractCondition $conditions, $formName)
     {
         $conditions->setFormName($formName);
-//        $conditions->setJsFormObject($formName);
         $conditions->setJsFormObject(self::TEXT_JS_FORM_OBJECT);
 
         if ($conditions->getConditions() && is_array($conditions->getConditions())) {

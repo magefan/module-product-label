@@ -12,13 +12,11 @@ use Magento\Framework\Model\ResourceModel\Db\Context;
 use Magento\Framework\Model\AbstractModel;
 use Magefan\ProductLabel\Model\CacheManager;
 
-/**
- * Class Rule
- */
-class Rule extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb implements \Magefan\ProductLabel\Api\RuleResourceModelInterface
+class Rule extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb implements
+    \Magefan\ProductLabel\Api\RuleResourceModelInterface
 {
     /**
-     * @var \Magento\SalesRule\Model\RuleFactory
+     * @var \Magento\CatalogRule\Model\RuleFactory
      */
     protected $ruleFactory;
 
@@ -29,8 +27,10 @@ class Rule extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb implemen
 
     /**
      * Rule constructor.
+     *
      * @param Context $context
-     * @param \Magento\SalesRule\Model\RuleFactory $ruleFactory
+     * @param \Magento\CatalogRule\Model\RuleFactory $ruleFactory
+     * @param CacheManager $cacheManager
      */
     public function __construct(
         Context $context,
@@ -43,9 +43,11 @@ class Rule extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb implemen
     }
 
     /**
-     * @param $ruleId
-     * @param $tableName
-     * @param $field
+     * Lookup ids
+     *
+     * @param int $ruleId
+     * @param string $tableName
+     * @param string $field
      * @return array
      */
     public function lookupIds($ruleId, $tableName, $field)
@@ -53,25 +55,32 @@ class Rule extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb implemen
         return $this->_lookupIds($ruleId, $tableName, $field);
     }
 
-
     /**
+     * Update links
+     *
      * @param AbstractModel $object
      * @param array $newRelatedIds
      * @param array $oldRelatedIds
-     * @param $tableName
-     * @param $field
-     * @param $rowData
+     * @param string $tableName
+     * @param string $field
+     * @param array $rowData
      * @return void
      */
-    public function updateLinks(AbstractModel $object, array $newRelatedIds, array $oldRelatedIds, $tableName, $field, $rowData = [])
-    {
+    public function updateLinks(
+        AbstractModel $object,
+        array $newRelatedIds,
+        array $oldRelatedIds,
+        $tableName,
+        $field,
+        $rowData = []
+    ) {
         $this->_updateLinks($object, $newRelatedIds, $oldRelatedIds, $tableName, $field, $rowData);
     }
 
     /**
      * Get store ids to which specified item is assigned
      *
-     * @param int $postId
+     * @param int $ruleId
      * @return array
      */
     public function lookupStoreIds($ruleId)
@@ -81,9 +90,10 @@ class Rule extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb implemen
 
     /**
      * Get ids to which specified item is assigned
-     * @param  int $postId
-     * @param  string $tableName
-     * @param  string $field
+     *
+     * @param int $ruleId
+     * @param string $tableName
+     * @param string $field
      * @return array
      */
     protected function _lookupIds($ruleId, $tableName, $field)
@@ -101,6 +111,8 @@ class Rule extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb implemen
     }
 
     /**
+     * Initialize resource model
+     *
      * @return void
      */
     protected function _construct()
@@ -109,6 +121,8 @@ class Rule extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb implemen
     }
 
      /**
+      * Before save
+      *
       * @param AbstractModel $object
       * @return $this
       */
@@ -130,6 +144,8 @@ class Rule extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb implemen
     }
 
     /**
+     * After load
+     *
      * @param \Magento\Framework\Model\AbstractModel $object
      * @return $this
      */
@@ -167,16 +183,23 @@ class Rule extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb implemen
 
     /**
      * Update post connections
-     * @param  AbstractModel $object
-     * @param  Array $newRelatedIds
-     * @param  Array $oldRelatedIds
-     * @param  String $tableName
-     * @param  String  $field
-     * @param  Array  $rowData
+     *
+     * @param AbstractModel $object
+     * @param array $newRelatedIds
+     * @param array $oldRelatedIds
+     * @param string $tableName
+     * @param string $field
+     * @param array $rowData
      * @return void
      */
-    protected function _updateLinks(AbstractModel $object, array $newRelatedIds, array $oldRelatedIds, $tableName, $field, $rowData = [])
-    {
+    protected function _updateLinks(
+        AbstractModel $object,
+        array $newRelatedIds,
+        array $oldRelatedIds,
+        $tableName,
+        $field,
+        $rowData = []
+    ) {
         $table = $this->getTable($tableName);
 
         if ($object->getId() && empty($rowData)) {
@@ -199,7 +222,7 @@ class Rule extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb implemen
             $data = [];
             foreach ($insert as $id) {
                 $id = (int)$id;
-                $data[] = array_merge(
+                $data[] = array_replace(
                     ['rule_id' => (int)$object->getId(), $field => $id],
                     (isset($rowData[$id]) && is_array($rowData[$id])) ? $rowData[$id] : []
                 );
@@ -227,9 +250,10 @@ class Rule extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb implemen
 
     /**
      * Get rows to which specified item is assigned
-     * @param  int $postId
-     * @param  string $tableName
-     * @param  string $field
+     *
+     * @param int $postId
+     * @param string $tableName
+     * @param string $field
      * @return array
      */
     protected function _lookupAll($postId, $tableName, $field)

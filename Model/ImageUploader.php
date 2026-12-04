@@ -18,8 +18,8 @@ use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Filesystem\Driver\File as FileDriver;
 
 /**
-* Product Label image uploader
-*/
+ * Product Label image uploader
+ */
 class ImageUploader extends \Magento\Catalog\Model\ImageUploader
 {
     /**

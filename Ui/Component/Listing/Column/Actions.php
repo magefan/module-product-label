@@ -13,14 +13,11 @@ use Magento\Ui\Component\Listing\Columns\Column;
 use Magefan\ProductLabel\Block\Adminhtml\Rule\Grid\Renderer\Action\UrlBuilder;
 use Magento\Framework\UrlInterface;
 
-/**
- * Class Actions
- */
 class Actions extends Column
 {
     /** Url path */
-    const URL_PATH_EDIT = 'mfproductlabel/rule/edit';
-    const URL_PATH_DELETE = 'mfproductlabel/rule/delete';
+    public const URL_PATH_EDIT = 'mfproductlabel/rule/edit';
+    public const URL_PATH_DELETE = 'mfproductlabel/rule/delete';
 
     /** @var UrlBuilder */
     protected $actionUrlBuilder;
@@ -29,6 +26,8 @@ class Actions extends Column
     protected $urlBuilder;
 
     /**
+     * Constructor
+     *
      * @param ContextInterface $context
      * @param UiComponentFactory $uiComponentFactory
      * @param UrlBuilder $actionUrlBuilder
