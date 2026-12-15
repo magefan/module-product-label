@@ -11,11 +11,12 @@ use Magento\Framework\Controller\ResultFactory;
 use Magento\Backend\App\Action\Context;
 use Magento\Ui\Component\MassAction\Filter;
 use Magefan\ProductLabel\Api\RuleCollectionInterfaceFactory as CollectionFactory;
+use Magento\Framework\App\Action\HttpPostActionInterface;
 
 /**
  * Class MassDelete
  */
-class MassDelete extends \Magento\Backend\App\Action
+class MassDelete extends \Magento\Backend\App\Action implements HttpPostActionInterface
 {
     /**
      * Authorization level of a basic admin session

@@ -14,8 +14,9 @@ use Magento\Catalog\Model\Product;
 use Magefan\ProductLabel\Model\GetLabels;
 use Magento\Catalog\Api\ProductRepositoryInterface;
 use Magento\Catalog\Model\Product\Attribute\Source\Status;
+use Magento\Framework\App\Action\HttpGetActionInterface;
 
-class Get extends \Magento\Framework\App\Action\Action
+class Get extends \Magento\Framework\App\Action\Action implements HttpGetActionInterface
 {
     /**
      * @var JsonFactory

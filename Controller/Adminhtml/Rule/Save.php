@@ -8,11 +8,12 @@ declare(strict_types=1);
 namespace Magefan\ProductLabel\Controller\Adminhtml\Rule;
 
 use Magefan\ProductLabel\Controller\Adminhtml\Rule;
+use Magento\Framework\App\Action\HttpPostActionInterface;
 
 /**
  * Class Save
  */
-class Save extends Rule
+class Save extends Rule implements HttpPostActionInterface
 {
     /**
      * After action
@@ -21,7 +22,8 @@ class Save extends Rule
     protected function _afterAction()
     {
         if ($this->getRequest()->getParam('auto_apply')) {
-            $this->_redirect('*/*/apply', [$this->_idKey => $this->getRequest()->getParam($this->_idKey)]);
+            /* Apply accepts POST only, so apply the rule within the current POST request */
+            $this->_forward('apply');
         }
     }
 
@@ -51,10 +53,10 @@ class Save extends Rule
             $rule->beforeSave();
 
             if (!$this->getRequest()->getParam('auto_apply') && $rule->getConditionsSerialized() != $model->getConditionsSerialized()) {
-                $applyRulesLink = $this->getUrl('*/*/apply', [$this->_idKey => $this->getRequest()->getParam($this->_idKey)]);
+                $rulesGridLink = $this->getUrl('*/*/index');
 
                 $this->messageManager->addNotice(
-                    __('You have modified product conditions, to apply new conditions <a href="%1" >click here</a>', $applyRulesLink)
+                    __('You have modified product conditions, to apply new conditions click "Apply Rules" in the <a href="%1" >rules grid</a>', $rulesGridLink)
                 );
             }
 
