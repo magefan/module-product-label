@@ -9,11 +9,12 @@ namespace Magefan\ProductLabel\Controller\Adminhtml\Rule;
 
 use Magento\Framework\Controller\ResultFactory;
 use Magefan\ProductLabel\Model\Config\Source\ApplyByOptions;
+use Magento\Framework\App\Action\HttpPostActionInterface;
 
 /**
  * Class Apply
  */
-class Apply extends \Magento\Backend\App\Action
+class Apply extends \Magento\Backend\App\Action implements HttpPostActionInterface
 {
     /**
      * Authorization level of a basic admin session

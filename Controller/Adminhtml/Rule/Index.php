@@ -8,11 +8,12 @@ declare(strict_types=1);
 namespace Magefan\ProductLabel\Controller\Adminhtml\Rule;
 
 use Magefan\ProductLabel\Controller\Adminhtml\Rule;
+use Magento\Framework\App\Action\HttpGetActionInterface;
 
 /**
  * Class Index
  */
-class Index extends Rule
+class Index extends Rule implements HttpGetActionInterface
 {
 
 }
