@@ -45,11 +45,11 @@ Magento 2 Product Labels Extension is available in three plans designed for diff
   
 <a href="https://magefan.com/magento-2-product-labels/pricing">
           <img
-            src="https://cm.magefan.com/wysiwyg/products/product-label-pricing-plans.png"
+            src="https://cm.magefan.com/wysiwyg/products/product-label-basic-extra-pricing.png"
             alt="Plans and Pricing for Magento 2 Product Labels Extension" />
         </a>
                
-## FBenefits of the Dynamic Product Labels in Magento
+## Benefits of the Dynamic Product Labels in Magento
 
 ### Create Text-, Shape- and Image-Based Product Labels in Magento
 
