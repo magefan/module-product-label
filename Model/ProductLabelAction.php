@@ -263,9 +263,8 @@ class ProductLabelAction
 
                 $productCollection = $this->productCollectionFactory->create();
 
-                if ($storeId) {
-                    $productCollection->setStoreId($storeId);
-                }
+                /* Set store 0 explicitly, otherwise the collection uses the current store */
+                $productCollection->setStoreId($storeId);
 
                 if ($this->isRuleWilBeAppliedForSpecificProduct($params)) {
                     $productCollection
@@ -370,9 +369,11 @@ class ProductLabelAction
         // [website_id => default_store_id]
         $websiteToDefaultStoreMap = $this->getWebsitesMap->execute();
 
-        if (in_array(0, $storeIds)) {
+        if (empty($storeIds) || in_array(0, $storeIds)) {
             $defaultStoreIds = $websiteToDefaultStoreMap;
         } else {
+            $websiteIds = [];
+
             foreach ($storeIds as $id) {
                 $websiteId = $this->storeManager->getStore($id)->getWebsiteId();
                 $websiteIds[$websiteId] = $websiteId;
