@@ -9,6 +9,8 @@
     <menu>
     	<add id="Magefan_ProductLabel::elements" title="Product Labels" module="Magefan_ProductLabel" parent="Magento_Backend::marketing" sortOrder="30"  resource="Magefan_ProductLabel::elements"/>
         <add id="Magefan_ProductLabel::rule" title="Rules" module="Magefan_ProductLabel" parent="Magefan_ProductLabel::elements" sortOrder="10" action="mfproductlabel/rule/" resource="Magefan_ProductLabel::rule"/>
+        <!-- Plus -->
+        <add id="Magefan_ProductLabel::promo_analytics" title="Analytics" translate="title" module="Magefan_ProductLabel" parent="Magefan_ProductLabel::elements" sortOrder="15" action="mfcommunity/promo/index/page/mfproductlabel_promo_analytics" resource="Magefan_ProductLabel::elements"/>
         <add id="Magefan_ProductLabel::configuration" title="Configuration" module="Magefan_ProductLabel" parent="Magefan_ProductLabel::elements" sortOrder="20" action="adminhtml/system_config/edit/section/mfproductlabel" resource="Magefan_ProductLabel::mfproductlabel"/>
     </menu>
 </config>

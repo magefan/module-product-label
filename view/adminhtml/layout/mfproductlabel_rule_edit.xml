@@ -11,6 +11,7 @@
     <head>
         <css src="jquery/colorpicker/css/colorpicker.css"/>
         <css src="Magefan_ProductLabel::css/shapes.css"/>
+        <css src="Magefan_ProductLabel::css/promo.css"/>
     </head>
 
     <body>
@@ -21,6 +22,7 @@
         </referenceContainer>
 
         <referenceContainer name="content">
+            <block class="Magento\Backend\Block\Template" name="mfproductlabel.rule.analytics.promo" before="-" template="Magefan_ProductLabel::rule/analytics-promo.phtml"/>
             <block class="Magefan\ProductLabel\Block\Adminhtml\Rule\Edit\AvailableAttributes" name="availableAttributes"/>
             <uiComponent name="mfproductlabel_rule_form"/>
         </referenceContainer>

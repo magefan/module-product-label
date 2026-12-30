@@ -39,6 +39,7 @@ Instead of manually managing product badges, you can use flexible rules and disp
 * Show labels for specific customer groups.
 * Preview labels before publishing them.
 * Use dynamic attributes (rating score, review count, best sellers, etc.) for a more advanced setup.
+* See clicks on each label in the Analytics report (Plus and Extra plans).
 
 ## Pricing of the Magento 2 Product Labels Extension
 Magento 2 Product Labels Extension is available in three plans designed for different needs and store sizes. The plan differs based on the types of labels available, display conditions, product badge positions, and page placements. 
